@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -55,6 +56,32 @@ a{color:inherit}
 .card p{margin:0;color:var(--mut);font-size:.9rem;line-height:1.7;flex:1}
 .card .btn{text-align:center;background:var(--ui);color:#fff}
 .tip{margin-top:22px;background:#fffbe8;border:1px solid #f1e2a0;border-radius:10px;padding:12px 16px;font-size:.9rem;line-height:1.8}
+
+
+/* ===== جدول التقدير (تقرير تبادل الزيارات) ===== */
+.rate{display:grid;gap:8px;margin:2px 0 6px}
+.rrow{display:grid;gap:6px;border:1px solid var(--line);padding:8px;background:#fff}
+.rrow .rtop{display:flex;gap:6px;align-items:center}
+.rrow .rtop input{flex:1;min-width:0}
+.rdel{border:1px solid var(--line);background:#fff;color:#8a1620;cursor:pointer;font-size:1.2rem;line-height:1;min-width:36px;min-height:36px}
+.rdel:hover{background:#fbe3e5}
+.ropts{display:flex;flex-wrap:wrap;gap:4px 14px}
+.ropts label{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:500;font-size:.88rem;cursor:pointer;min-height:32px}
+.ropts input{width:auto;margin:0;accent-color:#e4002b}
+.sheet .rtbl{margin-top:12px;break-inside:avoid}
+.sheet .rtbl table{width:100%;border-collapse:collapse;border:1.5px solid var(--ac);font-size:.86em;line-height:1.35}
+.sheet .rtbl th,.sheet .rtbl td{border:1px solid var(--ac);padding:1.5px 7px;text-align:center;vertical-align:middle}
+.sheet .rtbl th{background:var(--hd);color:var(--hf);font-weight:800;font-size:.92em}
+.sheet .rtbl td.i{text-align:start}
+.sheet .rtbl td.n,.sheet .rtbl th.n{width:8mm;color:var(--lb);font-weight:800}
+.sheet .rtbl th.n{color:var(--hf)}
+.sheet .rtbl th.m,.sheet .rtbl td.m{width:21mm}
+.sheet .rtbl td.m{font-weight:800;color:var(--lb);font-size:1.1em}
+.sheet .rtbl tr.g td{background:color-mix(in srgb,var(--ac) 14%,#fff);color:var(--lb);font-weight:800;text-align:start}
+.sheet.ink .rtbl th{background:#fff;color:#000;border-bottom:2px solid #000}
+.sheet.ink .rtbl th.n{color:#000}
+.sheet.ink .rtbl tr.g td{background:#eee;color:#000}
+.sheet.ink .rtbl td.n,.sheet.ink .rtbl td.m{color:#000}
 
 /* ===== المولد ===== */
 .app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:16px;padding:16px;align-items:start}
@@ -356,6 +383,7 @@ dialog h3{color:var(--sw-ink)}
 #home .tip>span{text-align:center;font-size:1.1rem;font-weight:700;line-height:1.7;padding-inline-start:44px;color:var(--sw-ink)}
 @media(min-width:1000px){#home .tip>span{white-space:nowrap;font-size:clamp(.95rem,1.65vw,1.1rem)}}
 @media(max-width:700px){#home .tip>span{font-size:1.05rem;padding-inline-start:0}}
+@media(min-width:1000px){html[lang=en] #home .tip>span{font-size:clamp(.8rem,1.3vw,.95rem);white-space:normal;text-wrap:balance}}
 /* الطباعة: إخفاء أي عناصر دخيلة (إضافات المتصفح) والإبقاء على ورقة التقرير فقط */
 @media print{
   html>*:not(head):not(body){display:none!important}
@@ -587,6 +615,7 @@ html.embedded .panel{max-height:calc(100vh - 150px)}
      5) التوقيعات ثم الشريط السفلي
    الذي يختلف من تقرير لآخر هو رؤوس العناوين فقط (label) وترتيب الحقول؛ فلا تعدل أي بنية خارج التعريف.
    ===================================================================== */
+const RT = a => JSON.stringify(a.map(([t, r]) => ({ t, r })));   // صفوف جدول التقدير: المؤشر + التقدير (0 متحقق، 1 جزئيا، 2 غير متحقق)
 const REPORTS = {
   program: {
     name: 'حضور ورشة عمل / تدريب', icon: '📘', acc: '#1f4e79',
@@ -633,8 +662,36 @@ const REPORTS = {
       notes: ''
     }
   },
+  visit: {
+    name: 'استمارة تبادل الزيارات بين المعلمين', icon: '🤝', acc: '#7a4f9a',
+    desc: 'توثيق زيارة صفية متبادلة بين المعلمين: بيانات الزيارة، وتقدير المؤشرات في خمسة عناصر، ونقاط التميز والتوصيات.',
+    info: [
+      { id: 'visitor', label: 'المعلم الزائر' }, { id: 'cls', label: 'الصف / الفصل' },
+      { id: 'date', label: 'اليوم / التاريخ', type: 'date' }, { id: 'subject', label: 'المادة' },
+      { id: 'lesson', label: 'الوحدة / عنوان الدرس' }
+    ],
+    sections: [
+      { id: 'plan',   label: 'عنصر التخطيط للحصة', type: 'rate' },
+      { id: 'method', label: 'عنصر أساليب التدريس', type: 'rate' },
+      { id: 'mgmt',   label: 'عنصر إدارة الصف',    type: 'rate' },
+      { id: 'assess', label: 'عنصر التقويم',        type: 'rate' },
+      { id: 'impact', label: 'عنصر أثر التعلّم',    type: 'rate' },
+      { id: 'strengths', label: 'نقاط تميّز أداء المعلم المستضيف', type: 'list', ph: 'نقطة تميّز في كل سطر' },
+      { id: 'recs',      label: 'التوصيات',                        type: 'list', ph: 'توصية في كل سطر' }
+    ],
+    sample: {
+      title: 'استمارة تبادل الزيارات بين المعلمين', visitor: '', cls: '', date: '', subject: '', lesson: '',
+      plan: RT([['الأهداف واضحة ومحددة ومعلنة للطلاب', 0], ['المحتوى مناسب للمرحلة ومرتبط بخبرات الطلاب', 0]]),
+      method: RT([['تنوّع الاستراتيجيات المستخدمة في عرض الدرس', 0], ['إشراك جميع الطلاب وتوزيع الفرص بينهم', 1]]),
+      mgmt: RT([['الانضباط الصفي والتحفيز الإيجابي للطلاب', 0], ['توظيف الوسائل التعليمية بفعالية في الدرس', 1]]),
+      assess: RT([['وجود تقويم قبلي وبنائي وختامي للدرس', 1], ['توظيف نتائج التقويم الفوري خلال الحصة', 0]]),
+      impact: RT([['تقبّل المعلم لمشاركات الطلاب وتعزيزها', 0], ['وضوح أثر التعلّم على الطلاب في نهاية الحصة', 0]]),
+      strengths: 'تهيئة شائقة ربطت الدرس بخبرة سابقة لدى الطلاب\nتوزيع عادل للأسئلة شمل الصفوف الخلفية\nتغذية راجعة فورية عقب كل نشاط',
+      recs: 'تخصيص وقت أطول لنشاط التطبيق العملي\nتنويع أدوات التقويم الختامي\nتبادل الخبرة مع بقية معلمي القسم'
+    }
+  },
 };
-const ORDER = ['program','minutes'];
+const ORDER = ['program','minutes','visit'];
 Object.keys(REPORTS).forEach(k => REPORTS[k].key = k);
 
 /* =====================================================================
@@ -671,7 +728,8 @@ const I18N = {
     errSettings:'تعذر حفظ الإعدادات (مساحة التخزين ممتلئة)', maxImg:'الحد الأقصى 10 شواهد',
     errStorage:'مساحة التخزين ممتلئة — قلل عدد الشواهد أو احذف تقارير قديمة', maxSaved:'وصلت للحد الأقصى (10) — احذف تقريرا أولا',
     saved:'تم الحفظ', pickSaved:'اختر تقريرا محفوظا أولا', cResetAll:'استعادة كل الإعدادات الافتراضية؟',
-    cDel:'حذف التقرير المحفوظ المحدد؟', cNew:'بدء تقرير جديد؟ ستفرغ الحقول الحالية.'
+    cDel:'حذف التقرير المحفوظ المحدد؟', cNew:'بدء تقرير جديد؟ ستفرغ الحقول الحالية.',
+    rInd:'المؤشّر', r0:'متحقق', r1:'متحقق جزئيا', r2:'غير متحقق', addRow:'إضافة صف', delRow:'حذف الصف', rateHint:'التقدير خيار واحد لكل مؤشر', rateNum:'م'
   },
   en: {
     brand:'Educational Report Generator', back:'‹ Templates', sample:'Fill sample', newReport:'New report', print:'Print / Save PDF', settings:'General settings',
@@ -699,7 +757,8 @@ const I18N = {
     errSettings:'Could not save settings (storage is full)', maxImg:'Maximum 10 photos',
     errStorage:'Storage is full — reduce the number of photos or delete old reports', maxSaved:'Limit reached (10) — delete a report first',
     saved:'Saved', pickSaved:'Select a saved report first', cResetAll:'Restore all default settings?',
-    cDel:'Delete the selected saved report?', cNew:'Start a new report? The current fields will be cleared.'
+    cDel:'Delete the selected saved report?', cNew:'Start a new report? The current fields will be cleared.',
+    rInd:'Indicator', r0:'Achieved', r1:'Partially achieved', r2:'Not achieved', addRow:'Add row', delRow:'Delete row', rateHint:'One rating per indicator', rateNum:'#'
   }
 };
 const T = (k, v) => {
@@ -747,6 +806,27 @@ const EN = {
       decisions: 'Approve the weekly follow-up plan\nActivate support programs for lower-attaining students\nCommit to the set deadlines and submit periodic reports to management',
       tasks: 'Prepare follow-up report - Subject coordinators - End of week\nSchedule support programs - Heads of departments - Next week',
       notes: ''
+    }
+  },
+  visit: {
+    name: 'Teacher Peer Visit Form',
+    desc: 'Document a peer classroom visit between teachers: visit details, indicator ratings across five elements, strengths and recommendations.',
+    info: { visitor: 'Visiting teacher', cls: 'Grade / Class', date: 'Day / Date', subject: 'Subject', lesson: 'Unit / Lesson title' },
+    sections: {
+      plan: ['Lesson planning', ''], method: ['Teaching methods', ''], mgmt: ['Classroom management', ''],
+      assess: ['Assessment', ''], impact: ['Learning impact', ''],
+      strengths: ['Strengths of the host teacher\'s performance', 'One strength per line'],
+      recs: ['Recommendations', 'One recommendation per line']
+    },
+    sample: {
+      title: 'Teacher Peer Visit Form', visitor: '', cls: '', date: '', subject: '', lesson: '',
+      plan: RT([['Objectives are clear, specific and shared with students', 0], ['Content suits the stage and links to students\' experiences', 0]]),
+      method: RT([['A variety of strategies is used to present the lesson', 0], ['All students are involved and opportunities are shared among them', 1]]),
+      mgmt: RT([['Class discipline and positive motivation of students', 0], ['Teaching aids are used effectively in the lesson', 1]]),
+      assess: RT([['Pre-, formative and summative assessment are present', 1], ['Immediate assessment results are used during the lesson', 0]]),
+      impact: RT([['The teacher accepts and reinforces student contributions', 0], ['The learning impact on students is clear at the end of the lesson', 0]]),
+      strengths: 'An engaging opening linked the lesson to students\' prior experience\nFair distribution of questions, including the back rows\nImmediate feedback after each activity',
+      recs: 'Allow more time for the practical application activity\nDiversify the summative assessment tools\nShare the experience with the rest of the department'
     }
   },
 };
@@ -948,6 +1028,10 @@ function buildForm(){
   h += `<div class="row2">` + R.info.map(f =>
     `<div><label for="f-${f.id}">${esc(FL(R, f))}</label><input type="${f.type === 'date' ? 'date' : 'text'}" id="f-${f.id}" data-f="${f.id}" autocomplete="off"></div>`).join('') + `</div>`;
   R.sections.forEach(s => {
+    if (s.type === 'rate'){
+      h += `<div class="lblrow"><label>${esc(SL(R, s))}</label></div><div class="rate" data-rate="${s.id}"></div><div style="margin:6px 0 2px"><button type="button" class="btn sec sm" data-radd="${s.id}">${esc(T('addRow'))}</button></div>`;
+      return;
+    }
     h += `<div class="lblrow"><label for="f-${s.id}">${esc(SL(R, s))}</label><span class="sz"><button type="button" data-sz="-1" data-for="${s.id}" title="${esc(T('szLess'))}" aria-label="${esc(T('szLess'))}">−</button><button type="button" data-sz="1" data-for="${s.id}" title="${esc(T('szMore'))}" aria-label="${esc(T('szMore'))}">+</button></span></div><textarea id="f-${s.id}" data-f="${s.id}" placeholder="${esc(SP(R, s) || '')}"></textarea><div class="grip" data-grip="${s.id}" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="${esc(T('szDrag'))}" title="${esc(T('szDrag'))}"></div>`;
     if (s.type === 'list') h += `<div class="hint">${esc(T('hintList'))}</div>`;
   });
@@ -973,15 +1057,42 @@ function buildForm(){
       else if (e.key === 'ArrowUp'){ e.preventDefault(); setH(ta.offsetHeight - 24); }
     });
   });
+  $$('[data-radd]').forEach(b => b.addEventListener('click', () => addRateRow(b.dataset.radd)));
   $$('[data-sz]').forEach(b => b.addEventListener('click', () => {
     const ta = $('[data-f="' + b.dataset.for + '"]'); if (!ta) return;
     ta.style.height = Math.max(60, ta.offsetHeight + (+b.dataset.sz) * 48) + 'px';
   }));
 }
+
+/* ===== محرر جدول التقدير: كل قسم من نوع rate يخزن مصفوفة JSON في data[id] ===== */
+const rateRows = id => { try { const a = JSON.parse(data[id] || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
+const rateSave = (id, rows) => { data[id] = rows.length ? JSON.stringify(rows) : ''; render(); markDirty(); };
+function drawRate(id){
+  const box = $('[data-rate="' + id + '"]'); if (!box) return;
+  let rows = rateRows(id); if (!rows.length) rows = [{ t: '', r: -1 }];
+  box.innerHTML = rows.map((x, i) => `<div class="rrow" data-i="${i}"><div class="rtop"><input type="text" class="rt" value="${esc(x.t || '')}" placeholder="${esc(T('rInd'))}" aria-label="${esc(T('rInd'))} ${i + 1}" autocomplete="off"><button type="button" class="rdel" aria-label="${esc(T('delRow'))}" title="${esc(T('delRow'))}">×</button></div><div class="ropts" role="radiogroup" aria-label="${esc(T('rateHint'))}">${[0, 1, 2].map(v => `<label><input type="radio" name="r-${id}-${i}" value="${v}"${x.r === v ? ' checked' : ''}>${esc(T('r' + v))}</label>`).join('')}</div></div>`).join('');
+  const read = () => [...box.querySelectorAll('.rrow')].map(el => { const c = el.querySelector('input[type=radio]:checked'); return { t: el.querySelector('.rt').value, r: c ? +c.value : -1 }; });
+  const keep = rs => rs.filter(x => x.t.trim() || x.r >= 0);
+  box.querySelectorAll('.rt').forEach(inp => inp.addEventListener('input', () => rateSave(id, keep(read()))));
+  box.querySelectorAll('input[type=radio]').forEach(inp => inp.addEventListener('change', () => rateSave(id, keep(read()))));
+  box.querySelectorAll('.rdel').forEach(b => b.addEventListener('click', () => {
+    const i = +b.closest('.rrow').dataset.i, rs = read(); rs.splice(i, 1);
+    rateSave(id, keep(rs)); drawRate(id);
+  }));
+}
+function addRateRow(id){
+  const box = $('[data-rate="' + id + '"]'); if (!box) return;
+  const rs = [...box.querySelectorAll('.rrow')].map(el => { const c = el.querySelector('input[type=radio]:checked'); return { t: el.querySelector('.rt').value, r: c ? +c.value : -1 }; });
+  rs.push({ t: '', r: -1 });
+  data[id] = JSON.stringify(rs.filter((x, i) => i === rs.length - 1 || x.t.trim() || x.r >= 0));
+  drawRate(id);
+  const ins = box.querySelectorAll('.rt'); if (ins.length) ins[ins.length - 1].focus();
+}
 // يتمدد الحقل تلقائيا عند امتلائه (ولا يصغر من تلقاء نفسه، فيبقى ما ضبطه المستخدم)
 function growTa(el){ if (el.scrollHeight > el.clientHeight) el.style.height = (el.scrollHeight + 2) + 'px'; }
 function syncForm(){
   $$('[data-f]').forEach(el => { el.value = data[el.dataset.f] || ''; if (el.tagName === 'TEXTAREA'){ el.style.height = ''; growTa(el); } });
+  $$('[data-rate]').forEach(b => drawRate(b.dataset.rate));
   renderThumbs();
 }
 
@@ -1017,7 +1128,15 @@ function render(){
     blocks.push({ kind: 'info', html: `<div class="info" style="grid-template-columns:repeat(${ic},1fr)">${cells.join('')}</div>` });
   }
 
-  const secs = R.sections.filter(sc => (data[sc.id] || '').trim());
+  const rateSecs = R.sections.filter(sc => sc.type === 'rate');
+  const rateGroups = rateSecs.map(sc => ({ sc, rows: rateRows(sc.id).filter(x => (x.t || '').trim()) })).filter(g => g.rows.length);
+  if (rateGroups.length){
+    const mk = (r, v) => r === v ? '✓' : '';
+    const body = rateGroups.map(g => `<tr class="g"><td colspan="5">${esc(SL(R, g.sc))}</td></tr>` + g.rows.map((x, i) =>
+      `<tr><td class="n">${t(i + 1)}</td><td class="i">${esc(t(x.t))}</td><td class="m">${mk(x.r, 0)}</td><td class="m">${mk(x.r, 1)}</td><td class="m">${mk(x.r, 2)}</td></tr>`).join('')).join('');
+    blocks.push({ kind: 'rate', html: `<div class="rtbl"><table><thead><tr><th class="n">${esc(T('rateNum'))}</th><th>${esc(T('rInd'))}</th><th class="m">${esc(T('r0'))}</th><th class="m">${esc(T('r1'))}</th><th class="m">${esc(T('r2'))}</th></tr></thead><tbody>${body}</tbody></table></div>` });
+  }
+  const secs = R.sections.filter(sc => sc.type !== 'rate' && (data[sc.id] || '').trim());
   const paired = secs.filter(sc => sc.id !== 'notes' && !sc.full);
   const lastOdd = paired.length % 2 === 1 ? paired[paired.length - 1].id : null;
   const boxes = secs.map(sc => {
@@ -1464,3 +1583,5 @@ addEventListener('scroll',()=>{ const t=$('#homeTip'); if(t) t.classList.toggle(
 </script>
 </body>
 </html>
+
+</body></html>

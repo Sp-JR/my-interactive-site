@@ -164,14 +164,44 @@ a{color:inherit}
 .sheet .chartrow .ring::before{inset:2.3mm}
 .sheet .chartrow .bc .col{width:10mm;height:25mm}
 .sheet .chartrow .donuts{min-height:33mm}
+.sheet .rtbl.stu.cmp{margin-top:8px}
+.sheet .rtbl.cmpd{margin-top:8px}
+html[lang=en] .sheet .rtbl.stu.cmp table{font-size:.7em}
+html[lang=en] .sheet .rtbl.cmpd table{font-size:.8em}
+html[lang=en] .sheet .rtbl.cmpd .fn{font-size:.7em;margin-top:2px}
+html[lang=en] .sheet .rtbl.cmpd .cap{font-size:.95em}
+.sheet .rtbl.cmpd table{line-height:1.1}
+.sheet .rtbl.cmpd th,.sheet .rtbl.cmpd td{padding-top:0;padding-bottom:0}
+.sheet .rtbl.cmpd .chip{padding:0 10px;border-width:1px;line-height:1.3}
+.sheet .rtbl.cmpd .cap{margin-bottom:2px}
+.sheet .rtbl.stu.cmp table{font-size:.76em;line-height:1.1}
+.sheet .rtbl.stu.cmp th,.sheet .rtbl.stu.cmp td{padding-top:0;padding-bottom:0}
+.sheet .rtbl.stu.cmp .chip{padding:0 9px;border-width:1px;line-height:1.15}
+.sheet .rtbl.stu.two{display:flex;gap:10px;align-items:flex-start}
+.sheet .rtbl.stu.two table{flex:1 1 0;width:50%;font-size:.88em}
+.sheet .rtbl.stu.two th,.sheet .rtbl.stu.two td{padding-left:4px;padding-right:4px}
+.sheet .rtbl.stu.two .chip{padding:1px 7px}
+.sheet .chartrow .box.cbox .lb{font-size:.95em}
+.sheet .chartrow .ring{width:17.5mm;height:17.5mm}
+.sheet .chartrow .ring::before{inset:2.6mm}
+.sheet .chartrow .ring b{font-size:.88em;font-weight:800}
+.sheet .chartrow .dn,.sheet .chartrow .bc{font-size:.86em}
+.sheet .chartrow .dn span,.sheet .chartrow .bc span{font-weight:800}
+.sheet .chartrow .bc b{font-size:1.25em;line-height:1}
+.sheet .chartrow .bc .col{position:relative;width:11mm;height:23mm;border-radius:4px 4px 0 0}
+.sheet .chartrow .bc .col::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),rgba(255,255,255,.85) calc(25% - 1px),rgba(255,255,255,.85) 25%)}
+.sheet .chartrow .bars{align-items:flex-end;border-bottom:2px solid #9aa3ad;padding-bottom:0}
+.sheet.ink .chartrow .bars{border-bottom-color:#000}
+.sheet .chartrow .bc span{margin-top:3px}
+html[lang=en] .sheet .chartrow .bc .col{height:17mm}
 .sheet .info.stats .box b.sm{font-size:.95em;line-height:1.35}
 .sheet .chartrow .cbox{margin-top:18px}
 html[lang=en] .sheet .rtbl.exp th,html[lang=en] .sheet .rtbl.exp td{padding:3px 8px}
 html[lang=en] .sheet .rtbl.exp .jbox{padding:6px 14px;line-height:1.6;margin-top:8px}
 html[lang=en] .sheet .rtbl.exp{margin-top:12px}
 html[lang=en] .sheet .info.stats .box{padding:9px 6px 6px}
-html[lang=en] .sheet .chartrow .cbox{margin-top:34px;padding-top:12px;padding-bottom:8px}
-html[lang=en] .sheet .chartrow .bc .col{height:21mm}
+html[lang=en] .sheet .chartrow .cbox{margin-top:16px;padding-top:12px;padding-bottom:8px}
+html[lang=en] .sheet .chartrow .bc .col{height:17mm}
 html[lang=en] .sheet .chartrow .donuts{min-height:28mm}
 /* ===== المولد ===== */
 .app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:16px;padding:16px;align-items:start}
@@ -251,6 +281,8 @@ dialog h3{margin-top:0;color:var(--ui)}
 .sheet .sigs>div:nth-child(2){text-align:center}
 .sheet .sigs>div:nth-child(3){text-align:end}
 .sheet .sigs b{font-weight:800;white-space:nowrap}
+.sheet .sigs>div{white-space:nowrap}
+html[lang=en] .sheet .sigs{font-size:.85em;gap:8px}
 /* الشريط السفلي */
 .sheet .ftr{background:var(--hd);color:var(--hf);text-align:center;font-size:.7em;padding:5px 12mm}
 .sheet.ink .ftr{border-top:2px solid #000}
@@ -1468,7 +1500,7 @@ function render(){
     const cnt = [0, 0, 0, 0, 0]; P.forEach(v => cnt[lvOf(v)]++);
     const rng = i => `${r2(AN_LV[i] / 100 * mx)} - ${i === 0 ? r2(mx) : r2(AN_LV[i - 1] / 100 * mx - 0.01)}`;
     const drow = cnt.map((c, i) => `<tr><td class="i"><span class="chip" style="--c:${AN_CL[i]}">${esc(T('lv' + i))}</span></td><td class="m2">${rng(i)}</td><td class="m">${t(c)}</td></tr>`).join('');
-    AN.detailBlock = ({ kind: 'rate', html: `<div class="rtbl"><div class="cap">${esc(T('aDetail'))}</div><table><thead><tr><th>${esc(T('aLevel'))}</th><th>${esc(T('aRange'))}</th><th class="m">${esc(T('aCount'))}</th></tr></thead><tbody>${drow}</tbody></table><div class="fn">${esc(T('aNote'))}</div></div>` });
+    AN.detailBlock = ({ kind: 'rate', html: `<div class="rtbl${AN.useNames && AN.all.length > 15 && AN.all.length <= 30 ? ' cmpd' : ''}"><div class="cap">${esc(T('aDetail'))}</div><table><thead><tr><th>${esc(T('aLevel'))}</th><th>${esc(T('aRange'))}</th><th class="m">${esc(T('aCount'))}</th></tr></thead><tbody>${drow}</tbody></table><div class="fn">${esc(T('aNote'))}</div></div>` });
     const dn = cnt.map((c, i) => `<div class="dn"><div class="ring" style="--c:${AN_CL[i]};--p:${(c / n * 100).toFixed(1)}"><b>${pc(c / n * 100)}</b></div><span>${esc(T('lv' + i))}</span></div>`).join('');
     const donutH = `<div class="box cbox"><span class="lb">${esc(T('aChartPct'))}</span><div class="donuts">${dn}</div></div>`;
     const mc = Math.max(...cnt, 1);
@@ -1476,7 +1508,9 @@ function render(){
     blocks.push({ kind: 'rate', html: `<div class="chartrow">${donutH}<div class="box cbox"><span class="lb">${esc(T('aChartCnt'))}</span><div class="bars">${bc}</div></div></div>` });
     if (AN.useNames){
       const rows = AN.all.map((x, k) => `<tr><td class="n">${t(k + 1)}</td><td class="i">${esc(t(x.name))}</td><td class="m">${x.v == null ? esc(T('aAbsOne')) : r2(x.v)}</td><td class="m3">${x.v == null ? '' : `<span class="chip" style="--c:${AN_CL[lvOf(x.v)]}">${esc(T('lv' + lvOf(x.v)))}</span>`}</td></tr>`);
-      const chunk = arr => `<div class="rtbl stu"><table><thead><tr><th class="n">${esc(T('aNum'))}</th><th>${esc(T('aName'))}</th><th class="m">${esc(T('aScore'))}</th><th class="m3">${esc(T('aGrade'))}</th></tr></thead><tbody>${arr.join('')}</tbody></table></div>`;
+      const two = false, cmp = AN.all.length > 15 && AN.all.length <= 30;      // حتى 30 طالبا: عمودان ليتسع مع الإحصائيات التفصيلية في صفحة واحدة
+      const stbl = arr => `<table><thead><tr><th class="n">${esc(T('aNum'))}</th><th>${esc(T('aName'))}</th><th class="m">${esc(T('aScore'))}</th><th class="m3">${esc(T('aGrade'))}</th></tr></thead><tbody>${arr.join('')}</tbody></table>`;
+      const chunk = arr => two ? `<div class="rtbl stu two">${stbl(arr.slice(0, Math.ceil(arr.length / 2)))}${stbl(arr.slice(Math.ceil(arr.length / 2)))}</div>` : `<div class="rtbl stu${cmp ? ' cmp' : ''}">${stbl(arr)}</div>`;
       AN.stuBlock = { kind: 'students', rows, chunk, html: '' };
     }
   }

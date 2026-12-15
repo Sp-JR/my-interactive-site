@@ -134,6 +134,11 @@ a{color:inherit}
 #anHint.err{color:#b4121f;font-weight:700}
 #anHint{line-height:1.7}
 
+
+.sheet .jbox{margin-top:10px;border:1.5px solid #1f78d1;border-radius:12px;padding:7px 12px;color:#1f5fa8;line-height:1.7;break-inside:avoid}
+.sheet .jbox .jh{font-weight:800}
+.sheet .jbox .jv{font-weight:800;font-size:1.08em;margin-top:2px}
+.sheet.ink .jbox{border-color:#000;color:#000}
 /* ===== المولد ===== */
 .app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:16px;padding:16px;align-items:start}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 90px);overflow:auto}
@@ -747,7 +752,7 @@ const REPORTS = {
     desc: 'تحليل نتائج اختبار لصف واحد: أدخل الدرجات (و«غ» للغائب) فيظهر المتوسط وأعلى وأدنى درجة ونسبة النجاح وتوزيع المستويات.',
     info: [
       { id: 'examType', label: 'نوع الاختبار', type: 'select', options: ['diag','post','mid','final'], def: 'final' },
-      { id: 'cls', label: 'الصف / الشعبة' },
+      { id: 'cls', label: 'الصف / الشعبة' }, { id: 'cycle', label: 'الحلقة', type: 'select', options: ['c1','c2','c3'], def: 'c1' },
       { id: 'subject', label: 'المادة' }, { id: 'max', label: 'درجة الاختبار (العظمى)', type: 'number' }
     ],
     sections: [
@@ -755,7 +760,7 @@ const REPORTS = {
       { id: 'notes',  label: 'الملاحظات', type: 'text', ph: 'أي معلومات إضافية' }
     ],
     sample: {
-      title: 'تحليل نتائج مادة لصف واحد', examType: 'final', cls: '', subject: '', max: '40',
+      title: 'تحليل نتائج مادة لصف واحد', examType: 'final', cycle: 'c1', cls: '', subject: '', max: '40',
 stu: GS('أحمد\nخالد\nسالم\nمحمد\nعلي\nيوسف\nعمر\nراشد\nماجد\nسعيد\nحمد\nناصر\nفهد\nزايد\nسلطان\nعبدالله\nإبراهيم\nمبارك\nهزاع\nمنصور', '38\n35\n40\n33\n29\n31\n27\n22\n36\n18\n25\n30\n12\n5\n34\n28\nغ\n21\n37\n15'), notes: ''
     }
   },
@@ -798,6 +803,12 @@ const I18N = {
     errStorage:'مساحة التخزين ممتلئة — قلل عدد الشواهد أو احذف تقارير قديمة', maxSaved:'وصلت للحد الأقصى (10) — احذف تقريرا أولا',
     saved:'تم الحفظ', pickSaved:'اختر تقريرا محفوظا أولا', cResetAll:'استعادة كل الإعدادات الافتراضية؟',
     cDel:'حذف التقرير المحفوظ المحدد؟', cNew:'بدء تقرير جديد؟ ستفرغ الحقول الحالية.',
+    aCycle:'الحلقة', opt_c1:'الحلقة الأولى', opt_c2:'الحلقة الثانية', opt_c3:'الحلقة الثالثة',
+    aExpH:'تحقيق التوقعات', aExp0:'لم يحققوا الحد الأدنى من التوقعات', aExp1:'حققوا الحد الأدنى من التوقعات', aExp2:'حققوا الحد الأعلى من التوقعات',
+    aExpBelow:'أقل من {a}', aExpBand:'{a} - أقل من {b}', aExpAbove:'{a} فأكثر',
+    aJudge:'الحكم النهائي على مستوى الصف', aJ1:'1- نسبة الطلاب الذين حققوا الحد الأدنى: {p} (المطلوب 75% على الأقل) — {ok}', aJ2:'2- نسبة الطلاب الذين حققوا الحد الأعلى: {p}', aJok:'متحقق', aJno:'غير متحقق',
+    aJres:'مستوى الصف: {v}', aV0:'لم يتحقق شرط الحد الأدنى', aV1:'حقق الحد الأدنى من التوقعات', aV2:'جيد', aV3:'جيد جدا', aV4:'متميز',
+    aJfn:'المستوى حسب نسبة من حققوا الحد الأعلى: جيد 50% فأكثر، جيد جدا 61% فأكثر، متميز 75% فأكثر. الحد الأعلى 70 لجميع الحلقات، والأدنى 50 للأولى والثانية و60 للثالثة (من الدرجة العظمى).',
     aDetail:'الإحصائيات التفصيلية', aTotal:'مجموع الدرجات', aAchv:'نسبة التحصيل', aChartPct:'رسم بياني (نسب الطلاب لكل تقدير)', aChartCnt:'رسم بياني (عدد الطلاب لكل تقدير)', aNum:'م', aName:'اسم الطالب', aScore:'الدرجة', aGrade:'التقدير', aAbsOne:'غائب', aStudents:'عدد الطلاب', aPresent:'الحاضرون', aAbsent:'الغائبون', aAvg:'المتوسط', aMed:'الوسيط', aMax:'أعلى درجة', aMin:'أدنى درجة', aPass:'نسبة النجاح',
     aLevel:'المستوى', aRange:'نطاق الدرجات', aCount:'العدد', aPct:'النسبة', aTop:'أعلى الدرجات', aLow:'أدنى الدرجات', aAbsNames:'الغائبون',
     lv0:'ممتاز', lv1:'جيد جدا', lv2:'جيد', lv3:'مقبول', lv4:'ضعيف',
@@ -836,6 +847,12 @@ const I18N = {
     errStorage:'Storage is full — reduce the number of photos or delete old reports', maxSaved:'Limit reached (10) — delete a report first',
     saved:'Saved', pickSaved:'Select a saved report first', cResetAll:'Restore all default settings?',
     cDel:'Delete the selected saved report?', cNew:'Start a new report? The current fields will be cleared.',
+    aCycle:'Cycle', opt_c1:'Cycle 1', opt_c2:'Cycle 2', opt_c3:'Cycle 3',
+    aExpH:'Meeting expectations', aExp0:'Did not reach the minimum expectations', aExp1:'Reached the minimum expectations', aExp2:'Reached the upper expectations',
+    aExpBelow:'Below {a}', aExpBand:'{a} to under {b}', aExpAbove:'{a} and above',
+    aJudge:'Final judgment on the grade level', aJ1:'1- Students who reached the minimum: {p} (at least 75% required) — {ok}', aJ2:'2- Students who reached the upper expectations: {p}', aJok:'met', aJno:'not met',
+    aJres:'Grade level: {v}', aV0:'Minimum-expectation condition not met', aV1:'Reached the minimum expectations', aV2:'Good', aV3:'Very good', aV4:'Outstanding',
+    aJfn:'Level by the share of students who reached the upper expectations: Good 50%+, Very good 61%+, Outstanding 75%+. Upper expectation is 70 for all cycles; minimum is 50 for cycles 1 and 2 and 60 for cycle 3 (of the maximum score).',
     aDetail:'Detailed statistics', aTotal:'Total scores', aAchv:'Achievement rate', aChartPct:'Chart (share of students per level)', aChartCnt:'Chart (number of students per level)', aNum:'#', aName:'Student name', aScore:'Score', aGrade:'Level', aAbsOne:'Absent', aStudents:'Students', aPresent:'Present', aAbsent:'Absent', aAvg:'Average', aMed:'Median', aMax:'Highest', aMin:'Lowest', aPass:'Pass rate',
     aLevel:'Level', aRange:'Score range', aCount:'Count', aPct:'Share', aTop:'Top scores', aLow:'Lowest scores', aAbsNames:'Absent students',
     lv0:'Excellent', lv1:'Very good', lv2:'Good', lv3:'Acceptable', lv4:'Weak',
@@ -919,13 +936,13 @@ const EN = {
   analysis: {
     name: 'Single-Class Subject Results Analysis',
     desc: 'Analyze one class\'s test results: enter the scores (and "A" for absent) to get the average, highest and lowest score, pass rate and level distribution.',
-    info: { examType: 'Test type', cls: 'Grade / Section', subject: 'Subject', max: 'Maximum score' },
+    info: { examType: 'Test type', cls: 'Grade / Section', cycle: 'Cycle', subject: 'Subject', max: 'Maximum score' },
     sections: {
       stu: ['Student scores', ''],
       notes: ['Notes', 'Any additional information']
     },
     sample: {
-      title: 'Single-Class Subject Results Analysis', examType: 'final', cls: '', subject: '', max: '40',
+      title: 'Single-Class Subject Results Analysis', examType: 'final', cycle: 'c1', cls: '', subject: '', max: '40',
 stu: GS('Ahmed\nKhalid\nSalem\nMohammed\nAli\nYousef\nOmar\nRashid\nMajid\nSaeed\nHamad\nNasser\nFahad\nZayed\nSultan\nAbdullah\nIbrahim\nMubarak\nHazza\nMansour', '38\n35\n40\n33\n29\n31\n27\n22\n36\n18\n25\n30\n12\n5\n34\n28\nA\n21\n37\n15'), notes: ''
     }
   },
@@ -1367,6 +1384,17 @@ function render(){
     blocks.push({ kind: 'info', html: `<div class="info stats" style="grid-template-columns:repeat(4,1fr)">` +
       stat('aStudents', t(N)) + stat('aAbsent', t(AN.abs.length)) + stat('aMax', r2(Math.max(...P))) + stat('aMin', r2(Math.min(...P))) +
       stat('aAvg', r2(avg)) + stat('aAchv', pc(sum / (n * mx) * 100)) + stat('aTotal', r2(sum)) + stat('aPass', pc(passN / n * 100)) + `</div>` });
+    const minP = data.cycle === 'c3' ? 60 : 50, upP = 70;
+    const nBelow = P.filter(v => v / mx * 100 + 1e-9 < minP).length, nUp = P.filter(v => v / mx * 100 + 1e-9 >= upP).length, nBand = n - nBelow - nUp;
+    const p1 = v => t(+(Math.round(v * 10) / 10).toFixed(1)) + '%';
+    const mnS = r2(minP / 100 * mx), upS = r2(upP / 100 * mx);
+    const EXP_CL = ['#e53935', '#f5a623', '#43a047'];
+    const exr = [[nBelow, T('aExp0'), T('aExpBelow', { a: mnS })], [nBand, T('aExp1'), T('aExpBand', { a: mnS, b: upS })], [nUp, T('aExp2'), T('aExpAbove', { a: upS })]];
+    const pMin = (n - nBelow) / n * 100, pUp = nUp / n * 100, okMin = pMin + 1e-9 >= 75;
+    const vi = !okMin ? 0 : pUp + 1e-9 >= 75 ? 4 : pUp + 1e-9 >= 61 ? 3 : pUp + 1e-9 >= 50 ? 2 : 1;
+    blocks.push({ kind: 'rate', html: `<div class="rtbl"><div class="cap">${esc(T('aExpH'))}</div><table><thead><tr><th>${esc(T('aLevel'))}</th><th>${esc(T('aRange'))}</th><th class="m">${esc(T('aCount'))}</th><th class="m">${esc(T('aPct'))}</th></tr></thead><tbody>` +
+      exr.map((x, i) => `<tr><td class="i"><span class="chip" style="--c:${EXP_CL[i]}">${esc(x[1])}</span></td><td class="m2">${esc(t(x[2]))}</td><td class="m">${t(x[0])}</td><td class="m">${p1(x[0] / n * 100)}</td></tr>`).join('') +
+      `</tbody></table><div class="jbox"><div class="jh">${esc(T('aJudge'))}</div><div>${esc(T('aJ1', { p: p1(pMin), ok: T(okMin ? 'aJok' : 'aJno') }))}</div><div>${esc(T('aJ2', { p: p1(pUp) }))}</div><div class="jv">${esc(T('aJres', { v: T('aV' + vi) }))}</div></div><div class="fn">${esc(T('aJfn'))}</div></div>` });
     const cnt = [0, 0, 0, 0, 0]; P.forEach(v => cnt[lvOf(v)]++);
     const rng = i => `${r2(AN_LV[i] / 100 * mx)} - ${i === 0 ? r2(mx) : r2(AN_LV[i - 1] / 100 * mx - 0.01)}`;
     const drow = cnt.map((c, i) => `<tr><td class="i"><span class="chip" style="--c:${AN_CL[i]}">${esc(T('lv' + i))}</span></td><td class="m2">${rng(i)}</td><td class="m">${t(c)}</td></tr>`).join('');

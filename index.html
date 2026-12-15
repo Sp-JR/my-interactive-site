@@ -102,6 +102,15 @@ a{color:inherit}
 .sheet .rtbl.stu tbody tr:nth-child(even) td{background:#f1f3f5}
 .sheet.ink .rtbl.stu tbody tr:nth-child(even) td{background:#eee}
 .sheet .cbox{margin-top:18px}
+.sheet .chartrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.sheet .chartrow .cbox{margin-top:22px;padding-top:14px;padding-bottom:10px}
+.sheet .chartrow .ring{width:16mm;height:16mm}
+.sheet .chartrow .ring::before{inset:2.2mm}
+.sheet .chartrow .ring b{font-size:.8em}
+.sheet .chartrow .dn,.sheet .chartrow .bc{font-size:.8em}
+.sheet .chartrow .bc .col{width:10mm;height:26mm}
+.sheet .chartrow .donuts{gap:2px;align-items:center;min-height:34mm}
+.sheet .chartrow .bars{gap:2px}
 .sheet .donuts{display:flex;justify-content:space-around;gap:6px;padding:4px 0 2px}
 .sheet .dn{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700;font-size:.85em}
 .sheet .ring{width:19mm;height:19mm;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#e3e6ea 0);display:grid;place-items:center;position:relative}
@@ -139,6 +148,31 @@ a{color:inherit}
 .sheet .jbox .jh{font-weight:800}
 .sheet .jbox .jv{font-weight:800;font-size:1.08em;margin-top:2px}
 .sheet.ink .jbox{border-color:#000;color:#000}
+
+/* صفحة التحليل الأولى: عناصر أكبر وأوضح لاستثمار المساحة */
+.sheet .info.stats .box{padding:12px 6px 8px}
+.sheet .info.stats .box b{font-size:1.35em}
+.sheet .rtbl.exp{margin-top:18px}
+.sheet .rtbl.exp .cap{font-size:1.1em;margin-bottom:6px}
+.sheet .rtbl.exp table{font-size:1em}
+.sheet .rtbl.exp th,.sheet .rtbl.exp td{padding:5px 8px}
+.sheet .rtbl.exp .chip{padding:2px 12px}
+.sheet .rtbl.exp .fn{font-size:.8em}
+.sheet .rtbl.exp .jbox{margin-top:12px;padding:9px 16px;font-size:1.03em;line-height:1.8}
+.sheet .chartrow .cbox{margin-top:20px;padding-top:15px;padding-bottom:11px}
+.sheet .chartrow .ring{width:16.5mm;height:16.5mm}
+.sheet .chartrow .ring::before{inset:2.3mm}
+.sheet .chartrow .bc .col{width:10mm;height:25mm}
+.sheet .chartrow .donuts{min-height:33mm}
+.sheet .info.stats .box b.sm{font-size:.95em;line-height:1.35}
+.sheet .chartrow .cbox{margin-top:18px}
+html[lang=en] .sheet .rtbl.exp th,html[lang=en] .sheet .rtbl.exp td{padding:3px 8px}
+html[lang=en] .sheet .rtbl.exp .jbox{padding:6px 14px;line-height:1.6;margin-top:8px}
+html[lang=en] .sheet .rtbl.exp{margin-top:12px}
+html[lang=en] .sheet .info.stats .box{padding:9px 6px 6px}
+html[lang=en] .sheet .chartrow .cbox{margin-top:34px;padding-top:12px;padding-bottom:8px}
+html[lang=en] .sheet .chartrow .bc .col{height:21mm}
+html[lang=en] .sheet .chartrow .donuts{min-height:28mm}
 /* ===== المولد ===== */
 .app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:16px;padding:16px;align-items:start}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 90px);overflow:auto}
@@ -220,6 +254,8 @@ dialog h3{margin-top:0;color:var(--ui)}
 /* الشريط السفلي */
 .sheet .ftr{background:var(--hd);color:var(--hf);text-align:center;font-size:.7em;padding:5px 12mm}
 .sheet.ink .ftr{border-top:2px solid #000}
+.sheet .ftr{font-weight:700}
+.sheet .ftr .pgn{margin-top:2px;font-weight:700;font-size:1.1em}
 
 @media(max-width:980px){.app{grid-template-columns:1fr}.panel{max-height:none}}
 
@@ -1383,7 +1419,7 @@ function render(){
       <div class="l">${lines(S[sk('extra')]).map(l => `<div>${hl(l)}</div>`).join('')}</div>
     </div>`;
   const titleHTML = `<div class="title">${esc(t(data.title || RN(R)))}</div>`;
-  const ftrHTML = (i, n) => `<div class="ftr">${esc(T('vision'))}${n > 1 ? ` &nbsp;|&nbsp; ${esc(T('page'))} ${t(i)} ${esc(T('of'))} ${t(n)}` : ''}</div>`;
+  const ftrHTML = (i, n) => `<div class="ftr">${esc(T('vision'))}<div class="pgn">${t(i)}</div></div>`;
 
   /* ---- كتل المحتوى ---- */
   const blocks = [];
@@ -1412,9 +1448,9 @@ function render(){
     const lvOf = v => AN_LV.findIndex(th => v / mx * 100 + 1e-9 >= th);
     const passN = P.filter(v => v / mx * 100 >= 50 - 1e-9).length;
     const stat = (k, v) => `<div class="box"><span class="lb">${esc(T(k))}</span><b>${v}</b></div>`;
-    blocks.push({ kind: 'info', html: `<div class="info stats" style="grid-template-columns:repeat(4,1fr)">` +
+    blocks.push({ kind: 'info', html: `<div class="info stats" style="grid-template-columns:repeat(6,1fr)">` +
       stat('aStudents', t(N)) + stat('aAbsent', t(AN.abs.length)) + stat('aMax', r2(Math.max(...P))) + stat('aMin', r2(Math.min(...P))) +
-      stat('aAvg', r2(avg)) + stat('aAchv', pc(sum / (n * mx) * 100)) + stat('aTotal', r2(sum)) + stat('aPass', pc(passN / n * 100)) + `</div>` });
+      stat('aAvg', r2(avg)) + stat('aPass', pc(passN / n * 100)) + `</div>` });
     if (data.cycle){
     const minP = /^c3/.test(data.cycle) ? 60 : 50, upP = 70;
     const nBelow = P.filter(v => v / mx * 100 + 1e-9 < minP).length, nUp = P.filter(v => v / mx * 100 + 1e-9 >= upP).length, nBand = n - nBelow - nUp;
@@ -1425,19 +1461,19 @@ function render(){
     const pMin = (n - nBelow) / n * 100, pUp = nUp / n * 100, okMin = pMin + 1e-9 >= 75;
     const vi = !okMin ? 0 : pUp + 1e-9 >= 75 ? 4 : pUp + 1e-9 >= 61 ? 3 : pUp + 1e-9 >= 50 ? 2 : 1;
     topVerdict = T('aV' + vi);
-    blocks.push({ kind: 'rate', html: `<div class="rtbl"><div class="cap">${esc(T('aExpH'))}</div><table><thead><tr><th>${esc(T('aLevel'))}</th><th>${esc(T('aRange'))}</th><th class="m">${esc(T('aCount'))}</th><th class="m">${esc(T('aPct'))}</th></tr></thead><tbody>` +
+    blocks.push({ kind: 'rate', html: `<div class="rtbl exp"><div class="cap">${esc(T('aExpH'))}</div><table><thead><tr><th>${esc(T('aLevel'))}</th><th>${esc(T('aRange'))}</th><th class="m">${esc(T('aCount'))}</th><th class="m">${esc(T('aPct'))}</th></tr></thead><tbody>` +
       exr.map((x, i) => `<tr><td class="i"><span class="chip" style="--c:${EXP_CL[i]}">${esc(x[1])}</span></td><td class="m2">${esc(t(x[2]))}</td><td class="m">${t(x[0])}</td><td class="m">${p1(x[0] / n * 100)}</td></tr>`).join('') +
       `</tbody></table><div class="jbox"><div class="jh">${esc(T('aJudge'))}</div><div>${esc(T('aJ1', { p: p1(pMin), ok: T(okMin ? 'aJok' : 'aJno') }))}</div><div>${esc(T('aJ2', { p: p1(pUp) }))}</div><div class="jv">${esc(T('aJres', { v: T('aV' + vi) }))}</div></div><div class="fn">${esc(T('aJfn'))}</div></div>` });
     }
     const cnt = [0, 0, 0, 0, 0]; P.forEach(v => cnt[lvOf(v)]++);
     const rng = i => `${r2(AN_LV[i] / 100 * mx)} - ${i === 0 ? r2(mx) : r2(AN_LV[i - 1] / 100 * mx - 0.01)}`;
     const drow = cnt.map((c, i) => `<tr><td class="i"><span class="chip" style="--c:${AN_CL[i]}">${esc(T('lv' + i))}</span></td><td class="m2">${rng(i)}</td><td class="m">${t(c)}</td></tr>`).join('');
-    blocks.push({ kind: 'rate', html: `<div class="rtbl"><div class="cap">${esc(T('aDetail'))}</div><table><thead><tr><th>${esc(T('aLevel'))}</th><th>${esc(T('aRange'))}</th><th class="m">${esc(T('aCount'))}</th></tr></thead><tbody>${drow}</tbody></table><div class="fn">${esc(T('aNote'))}</div></div>` });
+    AN.detailBlock = ({ kind: 'rate', html: `<div class="rtbl"><div class="cap">${esc(T('aDetail'))}</div><table><thead><tr><th>${esc(T('aLevel'))}</th><th>${esc(T('aRange'))}</th><th class="m">${esc(T('aCount'))}</th></tr></thead><tbody>${drow}</tbody></table><div class="fn">${esc(T('aNote'))}</div></div>` });
     const dn = cnt.map((c, i) => `<div class="dn"><div class="ring" style="--c:${AN_CL[i]};--p:${(c / n * 100).toFixed(1)}"><b>${pc(c / n * 100)}</b></div><span>${esc(T('lv' + i))}</span></div>`).join('');
-    blocks.push({ kind: 'rate', html: `<div class="box cbox"><span class="lb">${esc(T('aChartPct'))}</span><div class="donuts">${dn}</div></div>` });
+    const donutH = `<div class="box cbox"><span class="lb">${esc(T('aChartPct'))}</span><div class="donuts">${dn}</div></div>`;
     const mc = Math.max(...cnt, 1);
     const bc = cnt.map((c, i) => `<div class="bc"><b>${t(c)}</b><div class="col"><i style="--c:${AN_CL[i]};height:${(c / mc * 100).toFixed(1)}%"></i></div><span>${esc(T('lv' + i))}</span></div>`).join('');
-    blocks.push({ kind: 'rate', html: `<div class="box cbox"><span class="lb">${esc(T('aChartCnt'))}</span><div class="bars">${bc}</div></div>` });
+    blocks.push({ kind: 'rate', html: `<div class="chartrow">${donutH}<div class="box cbox"><span class="lb">${esc(T('aChartCnt'))}</span><div class="bars">${bc}</div></div></div>` });
     if (AN.useNames){
       const rows = AN.all.map((x, k) => `<tr><td class="n">${t(k + 1)}</td><td class="i">${esc(t(x.name))}</td><td class="m">${x.v == null ? esc(T('aAbsOne')) : r2(x.v)}</td><td class="m3">${x.v == null ? '' : `<span class="chip" style="--c:${AN_CL[lvOf(x.v)]}">${esc(T('lv' + lvOf(x.v)))}</span>`}</td></tr>`);
       const chunk = arr => `<div class="rtbl stu"><table><thead><tr><th class="n">${esc(T('aNum'))}</th><th>${esc(T('aName'))}</th><th class="m">${esc(T('aScore'))}</th><th class="m3">${esc(T('aGrade'))}</th></tr></thead><tbody>${arr.join('')}</tbody></table></div>`;
@@ -1449,7 +1485,7 @@ function render(){
     if ((data.teacher || '').trim()) tc.push(`<div class="box"><span class="lb">${esc(FL(R, R.info.find(f => f.id === 'teacher')))}</span><b>${esc(t(data.teacher))}</b></div>`);
     const gcl = [data.grade ? T('opt_' + data.grade) : (data.cls || ''), (data.section || '').trim()].filter(Boolean).join(' / ');
     if (gcl) tc.push(`<div class="box"><span class="lb">${esc(T('aClass'))}</span><b>${esc(t(gcl))}</b></div>`);
-    if (topVerdict) tc.push(`<div class="box"><span class="lb">${esc(T('aVerdict'))}</span><b>${esc(topVerdict)}</b></div>`);
+    if (topVerdict) tc.push(`<div class="box"><span class="lb">${esc(T('aVerdict'))}</span><b${topVerdict.length > 14 ? ' class="sm"' : ''}>${esc(topVerdict)}</b></div>`);
     if (tc.length) blocks.unshift({ kind: 'info', html: `<div class="info stats" style="grid-template-columns:repeat(${tc.length},1fr)">${tc.join('')}</div>` });
   }
   const secs = R.sections.filter(sc => sc.type !== 'rate' && sc.type !== 'grid' && (data[sc.id] || '').trim());
@@ -1473,6 +1509,7 @@ function render(){
   if (pend.length) rows.push(pend);
   rows.forEach((r, i) => blocks.push({ kind: 'row', boxes: r, html: rowHTML(r, i === 0) }));
   if (AN && AN.stuBlock) blocks.push(AN.stuBlock);
+  if (AN && AN.detailBlock) blocks.push(AN.detailBlock);   // جدول الإحصائيات التفصيلية دائما في آخر التقرير، أسفل كشف الطلاب
 
   const sg = sigsFor();
   const sigsHTML = sg.some(g => g.role || g.name)
@@ -1534,7 +1571,7 @@ function render(){
     }
   };
   const placeStudents = b => {          // كشف الطلاب: صفحة جديدة، وتكرار رأس الجدول عند التقسيم
-    if (cur.items.length) newPage();
+    if (cur.items.length) newPage();          // قائمة الطلاب تبدأ دائما في صفحة جديدة
     let rest = b.rows.slice();
     while (rest.length){
       const space = room();

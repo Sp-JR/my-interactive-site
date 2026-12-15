@@ -751,7 +751,7 @@ const REPORTS = {
     name: 'تحليل نتائج مادة لصف واحد', icon: '📊', acc: '#c0792b',
     desc: 'تحليل نتائج اختبار لصف واحد: أدخل الدرجات (و«غ» للغائب) فيظهر المتوسط وأعلى وأدنى درجة ونسبة النجاح وتوزيع المستويات.',
     info: [
-      { id: 'examType', label: 'نوع الاختبار', type: 'select', options: ['diag','post','mid','final'], def: 'final' },
+      { id: 'examType', label: 'نوع الاختبار', type: 'select', options: ['diag','post'], def: 'diag' },
       { id: 'cls', label: 'الصف / الشعبة' }, { id: 'cycle', label: 'الحلقة', type: 'select', options: ['c1','c2','c3'], def: 'c1' },
       { id: 'subject', label: 'المادة' }, { id: 'max', label: 'درجة الاختبار (العظمى)', type: 'number' }
     ],
@@ -760,7 +760,7 @@ const REPORTS = {
       { id: 'notes',  label: 'الملاحظات', type: 'text', ph: 'أي معلومات إضافية' }
     ],
     sample: {
-      title: 'تحليل نتائج مادة لصف واحد', examType: 'final', cycle: 'c1', cls: '', subject: '', max: '40',
+      title: 'تحليل نتائج مادة لصف واحد', examType: 'post', cycle: 'c1', cls: '', subject: '', max: '40',
 stu: GS('أحمد\nخالد\nسالم\nمحمد\nعلي\nيوسف\nعمر\nراشد\nماجد\nسعيد\nحمد\nناصر\nفهد\nزايد\nسلطان\nعبدالله\nإبراهيم\nمبارك\nهزاع\nمنصور', '38\n35\n40\n33\n29\n31\n27\n22\n36\n18\n25\n30\n12\n5\n34\n28\nغ\n21\n37\n15'), notes: ''
     }
   },
@@ -942,7 +942,7 @@ const EN = {
       notes: ['Notes', 'Any additional information']
     },
     sample: {
-      title: 'Single-Class Subject Results Analysis', examType: 'final', cycle: 'c1', cls: '', subject: '', max: '40',
+      title: 'Single-Class Subject Results Analysis', examType: 'post', cycle: 'c1', cls: '', subject: '', max: '40',
 stu: GS('Ahmed\nKhalid\nSalem\nMohammed\nAli\nYousef\nOmar\nRashid\nMajid\nSaeed\nHamad\nNasser\nFahad\nZayed\nSultan\nAbdullah\nIbrahim\nMubarak\nHazza\nMansour', '38\n35\n40\n33\n29\n31\n27\n22\n36\n18\n25\n30\n12\n5\n34\n28\nA\n21\n37\n15'), notes: ''
     }
   },
@@ -1458,7 +1458,7 @@ function render(){
     const sh = document.createElement('div');
     sh.className = pageCls;
     sh.style.cssText = hostCss + 'height:284mm;min-height:0;' + styleFont;
-    sh.innerHTML = (first ? hdrHTML(false) + titleHTML : hdrHTML(true)) + '<div class="main"></div>' + ftrHTML(1, 1);
+    sh.innerHTML = (hdrHTML(false) + titleHTML) + '<div class="main"></div>' + ftrHTML(1, 1);
     document.body.appendChild(sh);
     const m = sh.querySelector('.main'), cs = getComputedStyle(m);
     const a = m.clientHeight - (parseFloat(cs.paddingBottom) || 0) - (parseFloat(cs.paddingTop) || 0) - 4 * MM;
@@ -1566,7 +1566,7 @@ function render(){
     const el = document.createElement('div');
     el.className = pageCls;
     el.style.cssText = styleFont;
-    el.innerHTML = (i === 0 ? hdrHTML(false) + titleHTML : hdrHTML(true)) +
+    el.innerHTML = (hdrHTML(false) + titleHTML) +
       `<div class="main">${pg.items.map(x => x.html).join('')}</div>` + ftrHTML(i + 1, pages.length);
     sh.appendChild(el);
   });

@@ -327,7 +327,7 @@ dialog{overflow-x:hidden}
 
 /* ===== ترقيم الصفحات ===== */
 .sheets{display:flex;flex-direction:column;align-items:center;gap:14px}
-.sheet.page{height:291mm;min-height:0}   /* نفس ارتفاع الطباعة (A4 ناقص هامش 3مم أعلى وأسفل) ليطابق المعاينة المطبوع */
+.sheet.page{height:297mm;min-height:0}   /* نفس ارتفاع الطباعة (A4 كاملة بلا هوامش) ليطابق المعاينة المطبوع */
 .sheet .g2row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .sheet .g2row.first{margin-top:20px}
 .sheet .g2row .full{grid-column:1/-1}
@@ -547,13 +547,13 @@ html.embedded .panel{max-height:calc(100vh - 150px)}
   .tb-end{justify-content:flex-start!important}
 }
 @media print{
-  @page{size:A4;margin:3mm 0}
+  @page{size:A4;margin:0}
   html,body{background:#fff}
   .topbar,.panel,.toast,#home{display:none!important}
   .app{display:block;padding:0}
   .stage{overflow:visible;padding:0}
-  #sheet{zoom:1!important;display:block}
-  .sheet,.sheet.page{zoom:1!important;box-shadow:none;margin:0;height:291mm;min-height:0;width:210mm;overflow:hidden;break-after:page;page-break-after:always}
+  #sheet{zoom:1!important;transform:none!important;margin:0!important;width:auto!important;display:block}
+  .sheet,.sheet.page{zoom:1!important;box-shadow:none;margin:0;height:297mm;min-height:0;width:210mm;overflow:hidden;break-after:page;page-break-after:always}
   .sheet:last-child{break-after:auto;page-break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -1594,7 +1594,7 @@ function render(){
   const availFor = first => {
     const sh = document.createElement('div');
     sh.className = pageCls;
-    sh.style.cssText = hostCss + 'height:291mm;min-height:0;' + styleFont;
+    sh.style.cssText = hostCss + 'height:297mm;min-height:0;' + styleFont;
     sh.innerHTML = (hdrHTML(false) + titleHTML) + '<div class="main"></div>' + ftrHTML(1, 1);
     document.body.appendChild(sh);
     const m = sh.querySelector('.main'), cs = getComputedStyle(m);
@@ -1712,7 +1712,15 @@ function render(){
 }
 function fit(){
   const w = $('#stage').clientWidth - 4;
-  if (w > 0) $('#sheet').style.zoom = Math.min(1, w / 794);
+  /* تصغير بالتحويل (transform) بدل zoom: يُبقي قياسات النص مطابقة تماما للطباعة */
+  const sh = $('#sheet'); if (w <= 0) return;
+  const z = Math.min(1, w / 794);
+  sh.style.zoom = ''; $('#stage').style.overflowX = z < 1 ? 'hidden' : '';
+  if (z >= 1) { sh.style.transform = ''; sh.style.transformOrigin = ''; sh.style.marginBottom = ''; sh.style.width = ''; return; }
+  sh.style.width = '794px';
+  sh.style.transformOrigin = (document.documentElement.dir === 'rtl' ? 'top right' : 'top left');
+  sh.style.transform = 'scale(' + z + ')';
+  sh.style.marginBottom = (sh.offsetHeight * (z - 1)) + 'px';
 }
 addEventListener('resize', fit);
 

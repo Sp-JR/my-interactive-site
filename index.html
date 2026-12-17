@@ -147,46 +147,50 @@ a{color:inherit}
 
 .sheet .jbox{margin-top:10px;border:1.5px solid #1f78d1;border-radius:12px;padding:7px 12px;color:#1f5fa8;line-height:1.7;break-inside:avoid}
 .sheet .jbox .jh{font-weight:800}
+.sheet .jbox .jx{font-size:.82em;color:#4a6f99;line-height:1.5;margin:0 0 3px}
+.sheet.ink .jbox .jx{color:#333}
 .sheet .jbox .jv{font-weight:800;font-size:1.08em;margin-top:2px}
 .sheet.ink .jbox{border-color:#000;color:#000}
 
 /* صفحة التحليل الأولى: عناصر أكبر وأوضح لاستثمار المساحة */
 .sheet .info.stats .box{padding:12px 6px 8px}
 .sheet .info.stats .box b{font-size:1.35em}
-.sheet .rtbl.exp{margin-top:18px}
+.sheet .rtbl.exp{margin-top:12px}
 .sheet .rtbl.exp .cap{font-size:1.1em;margin-bottom:6px}
 .sheet .rtbl.exp table{font-size:1em}
-.sheet .rtbl.exp th,.sheet .rtbl.exp td{padding:5px 8px}
+.sheet .rtbl.exp th,.sheet .rtbl.exp td{padding:4px 8px}
 .sheet .rtbl.exp .chip{padding:2px 12px}
 .sheet .rtbl.exp .fn{font-size:.8em}
-.sheet .rtbl.exp .jbox{margin-top:12px;padding:9px 16px;font-size:1.03em;line-height:1.8}
+.sheet .rtbl.exp .jbox{margin-top:8px;padding:8px 16px;font-size:1.03em;line-height:1.6}
 .sheet .chartrow .cbox{margin-top:20px;padding-top:15px;padding-bottom:11px}
 .sheet .chartrow .ring{width:16.5mm;height:16.5mm}
 .sheet .chartrow .ring::before{inset:2.3mm}
 .sheet .chartrow .bc .col{width:10mm;height:25mm}
 .sheet .chartrow .donuts{min-height:33mm}
+#f-title.ro{background:#f1f2f4;color:#333;cursor:default;font-weight:700}
 .sheet .rtbl.stu.cmp{margin-top:8px}
 .sheet .rtbl.cmpd{margin-top:8px}
-html[lang=en] .sheet .rtbl.stu.cmp table{font-size:.7em}
-html[lang=en] .sheet .rtbl.cmpd table{font-size:.8em}
-html[lang=en] .sheet .rtbl.cmpd .fn{font-size:.7em;margin-top:2px}
-html[lang=en] .sheet .rtbl.cmpd .cap{font-size:.95em}
 .sheet .rtbl.cmpd table{line-height:1.1}
 .sheet .rtbl.cmpd th,.sheet .rtbl.cmpd td{padding-top:0;padding-bottom:0}
-.sheet .rtbl.cmpd .chip{padding:0 10px;border-width:1px;line-height:1.3}
+.sheet .rtbl.cmpd .chip{padding:0 10px;border-width:1px;line-height:1.15}
 .sheet .rtbl.cmpd .cap{margin-bottom:2px}
 .sheet .rtbl.stu.cmp table{font-size:.76em;line-height:1.1}
 .sheet .rtbl.stu.cmp th,.sheet .rtbl.stu.cmp td{padding-top:0;padding-bottom:0}
-.sheet .rtbl.stu.cmp .chip{padding:0 9px;border-width:1px;line-height:1.15}
+.sheet .rtbl.stu.cmp .chip{padding:0 9px;border-width:1px;line-height:1.05}
 .sheet .rtbl.stu.two{display:flex;gap:10px;align-items:flex-start}
 .sheet .rtbl.stu.two table{flex:1 1 0;width:50%;font-size:.88em}
 .sheet .rtbl.stu.two th,.sheet .rtbl.stu.two td{padding-left:4px;padding-right:4px}
 .sheet .rtbl.stu.two .chip{padding:1px 7px}
 .sheet .chartrow .box.cbox .lb{font-size:.95em}
-.sheet .chartrow .ring{width:17.5mm;height:17.5mm}
-.sheet .chartrow .ring::before{inset:2.6mm}
+.sheet .chartrow .ring{width:16mm;height:16mm}
+.sheet .chartrow .ring::before{inset:2.4mm}
 .sheet .chartrow .ring b{font-size:.88em;font-weight:800}
 .sheet .chartrow .dn,.sheet .chartrow .bc{font-size:.86em}
+.sheet .chartrow .dn span,.sheet .chartrow .bc span{white-space:nowrap}
+.sheet .chartrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html[lang=en] .sheet .chartrow .dn span,html[lang=en] .sheet .chartrow .bc span{font-size:.88em;letter-spacing:-.2px}
+.sheet .chartrow .donuts,.sheet .chartrow .bars{gap:0;justify-content:space-between}
+.sheet .chartrow .dn,.sheet .chartrow .bc{flex:1 1 0;min-width:0}
 .sheet .chartrow .dn span,.sheet .chartrow .bc span{font-weight:800}
 .sheet .chartrow .bc b{font-size:1.25em;line-height:1}
 .sheet .chartrow .bc .col{position:relative;width:11mm;height:23mm;border-radius:4px 4px 0 0}
@@ -194,16 +198,11 @@ html[lang=en] .sheet .rtbl.cmpd .cap{font-size:.95em}
 .sheet .chartrow .bars{align-items:flex-end;border-bottom:2px solid #9aa3ad;padding-bottom:0}
 .sheet.ink .chartrow .bars{border-bottom-color:#000}
 .sheet .chartrow .bc span{margin-top:3px}
-html[lang=en] .sheet .chartrow .bc .col{height:17mm}
+.sheet .info .box.lg{font-size:.86em}
+.sheet .info .box.bv{font-weight:800}
+.sheet .info .box.bv .lb{font-weight:800}
 .sheet .info.stats .box b.sm{font-size:.95em;line-height:1.35}
-.sheet .chartrow .cbox{margin-top:18px}
-html[lang=en] .sheet .rtbl.exp th,html[lang=en] .sheet .rtbl.exp td{padding:3px 8px}
-html[lang=en] .sheet .rtbl.exp .jbox{padding:6px 14px;line-height:1.6;margin-top:8px}
-html[lang=en] .sheet .rtbl.exp{margin-top:12px}
-html[lang=en] .sheet .info.stats .box{padding:9px 6px 6px}
-html[lang=en] .sheet .chartrow .cbox{margin-top:16px;padding-top:12px;padding-bottom:8px}
-html[lang=en] .sheet .chartrow .bc .col{height:17mm}
-html[lang=en] .sheet .chartrow .donuts{min-height:28mm}
+.sheet .chartrow .cbox{margin-top:10px}
 /* ===== المولد ===== */
 .app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:16px;padding:16px;align-items:start}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 90px);overflow:auto}
@@ -283,7 +282,6 @@ dialog h3{margin-top:0;color:var(--ui)}
 .sheet .sigs>div:nth-child(3){text-align:end}
 .sheet .sigs b{font-weight:800;white-space:nowrap}
 .sheet .sigs>div{white-space:nowrap}
-html[lang=en] .sheet .sigs{font-size:.85em;gap:8px}
 /* الشريط السفلي */
 .sheet .ftr{background:var(--hd);color:var(--hf);text-align:center;font-size:.7em;padding:5px 12mm}
 .sheet.ink .ftr{border-top:2px solid #000}
@@ -329,7 +327,7 @@ dialog{overflow-x:hidden}
 
 /* ===== ترقيم الصفحات ===== */
 .sheets{display:flex;flex-direction:column;align-items:center;gap:14px}
-.sheet.page{height:297mm;min-height:0}
+.sheet.page{height:284mm;min-height:0}   /* نفس ارتفاع الطباعة (A4 ناقص هوامش الطباعة) ليطابق المعاينة الناتج المطبوع */
 .sheet .g2row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .sheet .g2row.first{margin-top:20px}
 .sheet .g2row .full{grid-column:1/-1}
@@ -528,6 +526,8 @@ textarea{resize:none;margin-bottom:0}
   .split:hover,.split.on{background-color:#f1f2f4;border-color:var(--sw-red)}
   .split:focus-visible{outline:3px solid var(--sw-red);outline-offset:2px}
   body.splitting{cursor:col-resize;user-select:none}
+  /* لوحة الإدخال ثابتة في مكانها ويتمرّر محتواها داخليا فقط، أما المعاينة فتتمرّر مع الصفحة */
+  #formPanel{position:sticky;top:calc(var(--tbh,120px) + 16px);height:calc(100vh - var(--tbh,120px) - 40px);max-height:none;overflow-y:auto;overscroll-behavior:contain;align-self:start}
 }
 /* ===== وضع التضمين داخل ووردبريس (iframe): شريط علوي مدمج وتوفير المساحة ===== */
 html.embedded .topbar{padding-block:6px;border-top-width:4px;gap:10px}
@@ -823,7 +823,7 @@ const REPORTS = {
       { id: 'teacher', label: 'اسم المعلم', top: true },
       { id: 'cycle', label: 'الحلقة', type: 'select', options: ['kg','c1','c2b','c2g','c3b','c3g'] },
       { id: 'grade', label: 'الصف', type: 'select', dep: 'cycle', top: true }, { id: 'section', label: 'الشعبة', type: 'select', dep: 'grade', top: true },
-      { id: 'examType', label: 'نوع الاختبار', type: 'select', options: ['diag','post'] },
+      { id: 'examType', label: 'نوع الاختبار', type: 'select', options: ['diag','cen','form'] },
       { id: 'subject', label: 'المادة', type: 'select', options: ['s_ar','s_isl','s_en','s_math','s_sci','s_phy','s_chem','s_bio','s_soc','s_ai','s_bus','s_pe','s_art','s_mus'] }, { id: 'max', label: 'درجة الاختبار (العظمى)', type: 'number' }
     ],
     sections: [
@@ -881,8 +881,13 @@ const I18N = {
     aExpH:'تحقيق التوقعات', aExp0:'لم يحققوا الحد الأدنى من التوقعات', aExp1:'حققوا الحد الأدنى من التوقعات', aExp2:'حققوا الحد الأعلى من التوقعات',
     aExpBelow:'أقل من {a}', aExpBand:'{a} - أقل من {b}', aExpAbove:'{a} فأكثر',
     aJudge:'الحكم النهائي على مستوى الصف', aJ1:'1- نسبة الطلاب الذين حققوا الحد الأدنى: {p} (المطلوب 75% على الأقل) — {ok}', aJ2:'2- نسبة الطلاب الذين حققوا الحد الأعلى: {p}', aJok:'متحقق', aJno:'غير متحقق',
-    aJres:'مستوى الصف: {v}', aV0:'لم يتحقق شرط الحد الأدنى', aV1:'حقق الحد الأدنى من التوقعات', aV2:'جيد', aV3:'جيد جدا', aV4:'متميز',
-    aJfn:'المستوى حسب نسبة من حققوا الحد الأعلى: جيد 50% فأكثر، جيد جدا 61% فأكثر، متميز 75% فأكثر. الحد الأعلى 70 لجميع الحلقات، والأدنى 50 للأولى والثانية و60 للثالثة (من الدرجة العظمى).',
+    aJres:'مستوى الصف: {v}',
+    aJ1x:'عدد من حققوا الحد الأدنى (درجة {m} فأكثر): {a} من {n}، والمطلوب {need} على الأقل (75%).',
+    aJ2x:'عدد من حققوا الحد الأعلى (درجة {u} فأكثر): {b} من {n}.',
+    aJ2n:'لا تُعتمد في الحكم لأن الشرط الأول لم يتحقق.', aJ2y:'الفئة: «{lv}» ({rng}).', aJ2z:'أقل من 50%.',
+    aRng2:'من 50% إلى أقل من 61%', aRng3:'من 61% إلى أقل من 75%', aRng4:'75% فأكثر',
+    aRs0:'السبب: لم يتحقق الشرط الأول، فنسبة من حققوا الحد الأدنى أقل من 75%.', aRs1:'السبب: تحقق الشرط الأول، لكن نسبة من حققوا الحد الأعلى أقل من 50%.', aRs2:'السبب: تحقق الشرط الأول، ونسبة من حققوا الحد الأعلى ضمن فئة «{lv}».', aV0:'ضعيف', aV1:'مقبول', aV2:'جيد', aV3:'جيد جدا', aV4:'متميز',
+    aJfn:'ضعيف إن لم يحقق 75% من الطلاب الحد الأدنى، وإلا فبحسب نسبة من حققوا الحد الأعلى: أقل من 50% مقبول، 50% فأكثر جيد، 61% فأكثر جيد جدا، 75% فأكثر متميز. الحد الأعلى 70 لجميع الحلقات، والأدنى 50 للأولى والثانية و60 للثالثة (من الدرجة العظمى).',
     aDetail:'الإحصائيات التفصيلية', aTotal:'مجموع الدرجات', aAchv:'نسبة التحصيل', aChartPct:'رسم بياني (نسب الطلاب لكل تقدير)', aChartCnt:'رسم بياني (عدد الطلاب لكل تقدير)', aNum:'م', aName:'اسم الطالب', aScore:'الدرجة', aGrade:'التقدير', aAbsOne:'غائب', aStudents:'عدد الطلاب', aPresent:'الحاضرون', aAbsent:'الغائبون', aAvg:'المتوسط', aMed:'الوسيط', aMax:'أعلى درجة', aMin:'أدنى درجة', aPass:'نسبة النجاح',
     aLevel:'المستوى', aRange:'نطاق الدرجات', aCount:'العدد', aPct:'النسبة', aTop:'أعلى الدرجات', aLow:'أدنى الدرجات', aAbsNames:'الغائبون',
     lv0:'ممتاز', lv1:'جيد جدا', lv2:'جيد', lv3:'مقبول', lv4:'ضعيف',
@@ -891,7 +896,7 @@ const I18N = {
     anRead:'أُدخل {n} طالب: {p} حاضر و{a} غائب', anBadRows:'درجة غير صحيحة أو أكبر من العظمى في الصفوف: {r}', anIncomp:'اسم بلا درجة في الصفوف: {r}', anDup:'أسماء مكررة: {r}', anMax100:'لم تحدد الدرجة العظمى، يُفترض 100', anNone:'أدخل الدرجات في الجدول لتظهر نتيجة التحليل في المعاينة',
     gName:'اسم الطالب', gScore:'الدرجة', gAbs:'غائب', gAdd:'إضافة 5 صفوف', gClear:'مسح الكل', gClearC:'مسح كل أسماء الطلاب ودرجاتهم؟', aStud:'طالب {n}',
     gHelp:'اكتب اسم الطالب أولا ثم درجته (الدرجة لا تُفعَّل قبل إدخال الاسم)، أو «غ» للغائب. Enter ينقلك للحقل التالي. يمكنك لصق عمودين (الاسم ثم الدرجة) من Excel.',
-    opt_diag:'تشخيصي', opt_post:'بعدي', opt_mid:'فترة', opt_final:'نهائي',
+    opt_diag:'تشخيصي', opt_cen:'مركزي', opt_form:'تكويني', opt_post:'بعدي', opt_mid:'فترة', opt_final:'نهائي',
     rInd:'المؤشّر', r0:'متحقق', r1:'متحقق جزئيا', r2:'غير متحقق', addRow:'إضافة صف', delRow:'حذف الصف', rateHint:'التقدير خيار واحد لكل مؤشر', rateNum:'م'
   },
   en: {
@@ -928,8 +933,13 @@ const I18N = {
     aExpH:'Meeting expectations', aExp0:'Did not reach the minimum expectations', aExp1:'Reached the minimum expectations', aExp2:'Reached the upper expectations',
     aExpBelow:'Below {a}', aExpBand:'{a} to under {b}', aExpAbove:'{a} and above',
     aJudge:'Final judgment on the grade level', aJ1:'1- Students who reached the minimum: {p} (at least 75% required) — {ok}', aJ2:'2- Students who reached the upper expectations: {p}', aJok:'met', aJno:'not met',
-    aJres:'Grade level: {v}', aV0:'Minimum-expectation condition not met', aV1:'Reached the minimum expectations', aV2:'Good', aV3:'Very good', aV4:'Outstanding',
-    aJfn:'Level by the share of students who reached the upper expectations: Good 50%+, Very good 61%+, Outstanding 75%+. Upper expectation is 70 for all cycles; minimum is 50 for cycles 1 and 2 and 60 for cycle 3 (of the maximum score).',
+    aJres:'Grade level: {v}',
+    aJ1x:'Students at or above the minimum ({m}+): {a} of {n}; at least {need} required (75%).',
+    aJ2x:'Students at or above the upper level ({u}+): {b} of {n}.',
+    aJ2n:'Not used in the judgment (condition 1 not met).', aJ2y:'Band: “{lv}” ({rng}).', aJ2z:'Below 50%.',
+    aRng2:'50% to under 61%', aRng3:'61% to under 75%', aRng4:'75% and above',
+    aRs0:'Reason: condition 1 was not met, as fewer than 75% reached the minimum.', aRs1:'Reason: condition 1 was met, but fewer than 50% reached the upper level.', aRs2:'Reason: condition 1 was met, and the share reaching the upper level is in the “{lv}” band.', aV0:'Weak', aV1:'Acceptable', aV2:'Good', aV3:'Very good', aV4:'Outstanding',
+    aJfn:'Weak if under 75% reach the minimum; else by % reaching the upper level: under 50% Acceptable, 50%+ Good, 61%+ Very good, 75%+ Outstanding. Upper = 70; minimum = 50 (cycles 1–2), 60 (cycle 3), of max score.',
     aDetail:'Detailed statistics', aTotal:'Total scores', aAchv:'Achievement rate', aChartPct:'Chart (share of students per level)', aChartCnt:'Chart (number of students per level)', aNum:'#', aName:'Student name', aScore:'Score', aGrade:'Level', aAbsOne:'Absent', aStudents:'Students', aPresent:'Present', aAbsent:'Absent', aAvg:'Average', aMed:'Median', aMax:'Highest', aMin:'Lowest', aPass:'Pass rate',
     aLevel:'Level', aRange:'Score range', aCount:'Count', aPct:'Share', aTop:'Top scores', aLow:'Lowest scores', aAbsNames:'Absent students',
     lv0:'Excellent', lv1:'Very good', lv2:'Good', lv3:'Acceptable', lv4:'Weak',
@@ -938,7 +948,7 @@ const I18N = {
     anRead:'{n} students entered: {p} present and {a} absent', anBadRows:'Invalid score, or above the maximum, in rows: {r}', anIncomp:'Name without a score in rows: {r}', anDup:'Duplicate names: {r}', anMax100:'Maximum score not set, 100 is assumed', anNone:'Enter the scores in the table to see the analysis in the preview',
     gName:'Student name', gScore:'Score', gAbs:'Absent', gAdd:'Add 5 rows', gClear:'Clear all', gClearC:'Clear all student names and scores?', aStud:'Student {n}',
     gHelp:'Enter the student name first, then the score (the score field unlocks once a name is entered), or "A" for absent. Enter moves to the next field. You can paste two columns (name, then score) from Excel.',
-    opt_diag:'Diagnostic', opt_post:'Post-test', opt_mid:'Mid-term', opt_final:'Final',
+    opt_diag:'Diagnostic', opt_cen:'Central', opt_form:'Formative', opt_post:'Post-test', opt_mid:'Mid-term', opt_final:'Final',
     rInd:'Indicator', r0:'Achieved', r1:'Partially achieved', r2:'Not achieved', addRow:'Add row', delRow:'Delete row', rateHint:'One rating per indicator', rateNum:'#'
   }
 };
@@ -1027,6 +1037,15 @@ stu: GS('Ahmed\nKhalid\nSalem\nMohammed\nAli\nYousef\nOmar\nRashid\nMajid\nSaeed
 const RN = (r, l = LANG) => l === 'en' ? EN[r.key].name : r.name;
 const RD = r => LANG === 'en' ? EN[r.key].desc : r.desc;
 const FL = (r, f) => LANG === 'en' ? (EN[r.key].info[f.id] || f.label) : f.label;
+/* عنوان التقرير: لتحليل النتائج يتكوّن تلقائيا من المادة والصف والشعبة بعد اختيارها */
+function curTitle(){
+  if (R && R.key === 'analysis' && data.subject){
+    const sub = T('opt_' + data.subject), sec = (data.section || '').trim();
+    const gr = data.grade ? T('opt_' + data.grade) + (sec ? ' (' + sec + ')' : '') : '';
+    return LANG === 'en' ? 'Subject Results Analysis: ' + sub + (gr ? ' — ' + gr : '') : 'تحليل نتائج مادة ' + sub + (gr ? ' — ' + gr : '');
+  }
+  return data.title || RN(R);
+}
 const SL = (r, s) => LANG === 'en' ? ((EN[r.key].sections[s.id] || [])[0] || s.label) : s.label;
 const SP = (r, s) => LANG === 'en' ? ((EN[r.key].sections[s.id] || [])[1] || s.ph) : s.ph;
 const sampleOf = r => LANG === 'en' ? EN[r.key].sample : r.sample;
@@ -1453,16 +1472,18 @@ function render(){
       <div class="c">${logos}</div>
       <div class="l">${lines(S[sk('extra')]).map(l => `<div>${hl(l)}</div>`).join('')}</div>
     </div>`;
-  const titleHTML = `<div class="title">${esc(t(data.title || RN(R)))}</div>`;
+  const titleHTML = `<div class="title">${esc(t(curTitle()))}</div>`;
+  { const tf = $('#f-title'); if (tf){ const auto = R.key === 'analysis'; tf.readOnly = auto; tf.classList.toggle('ro', auto); tf.tabIndex = auto ? -1 : 0; if (auto) tf.value = t(curTitle()); } }   // عنوان تحليل النتائج تلقائي ولا يُعدَّل
   const ftrHTML = (i, n) => `<div class="ftr">${esc(T('vision'))}<div class="pgn">${t(i)}</div></div>`;
 
   /* ---- كتل المحتوى ---- */
   const blocks = [];
+  const cellW = [];       // أوزان الأعمدة بحسب طول النص (يمنع التفاف النصوص الطويلة)
   const cells = R.info.filter(f => data[f.id] && !f.top).map(f =>
-    `<div class="box"><span class="lb">${esc(FL(R, f))}</span>${esc(t(f.type === 'date' ? fmtDate(data[f.id]) : f.type === 'select' ? (I18N.ar['opt_' + data[f.id]] ? T('opt_' + data[f.id]) : data[f.id]) : data[f.id]))}</div>`);
+    (v => (cellW.push(Math.max(v.length, FL(R, f).length * 0.85, 9)), `<div class="box${v.length > 18 ? ' lg' : ''}${R.key === 'analysis' ? ' bv' : ''}"><span class="lb">${esc(FL(R, f))}</span>${esc(v)}</div>`))(t(f.type === 'date' ? fmtDate(data[f.id]) : f.type === 'select' ? (I18N.ar['opt_' + data[f.id]] ? T('opt_' + data[f.id]) : data[f.id]) : data[f.id])));
   if (cells.length){
     const n = cells.length, ic = n <= 4 ? n : (n <= 6 ? 3 : 4);   // توزيع متوازن بلا خانة منفردة
-    blocks.push({ kind: 'info', html: `<div class="info" style="grid-template-columns:repeat(${ic},1fr)">${cells.join('')}</div>` });
+    blocks.push({ kind: 'info', html: `<div class="info" style="grid-template-columns:${R.key === 'analysis' && ic === n ? cellW.map(w => 'minmax(0,' + w.toFixed(1) + 'fr)').join(' ') : 'repeat(' + ic + ',1fr)'}">${cells.join('')}</div>` });
   }
 
   const rateSecs = R.sections.filter(sc => sc.type === 'rate');
@@ -1498,7 +1519,7 @@ function render(){
     topVerdict = T('aV' + vi);
     blocks.push({ kind: 'rate', html: `<div class="rtbl exp"><div class="cap">${esc(T('aExpH'))}</div><table><thead><tr><th>${esc(T('aLevel'))}</th><th>${esc(T('aRange'))}</th><th class="m">${esc(T('aCount'))}</th><th class="m">${esc(T('aPct'))}</th></tr></thead><tbody>` +
       exr.map((x, i) => `<tr><td class="i"><span class="chip" style="--c:${EXP_CL[i]}">${esc(x[1])}</span></td><td class="m2">${esc(t(x[2]))}</td><td class="m">${t(x[0])}</td><td class="m">${p1(x[0] / n * 100)}</td></tr>`).join('') +
-      `</tbody></table><div class="jbox"><div class="jh">${esc(T('aJudge'))}</div><div>${esc(T('aJ1', { p: p1(pMin), ok: T(okMin ? 'aJok' : 'aJno') }))}</div><div>${esc(T('aJ2', { p: p1(pUp) }))}</div><div class="jv">${esc(T('aJres', { v: T('aV' + vi) }))}</div></div><div class="fn">${esc(T('aJfn'))}</div></div>` });
+      `</tbody></table><div class="jbox"><div class="jh">${esc(T('aJudge'))}</div><div>${esc(T('aJ1', { p: p1(pMin), ok: T(okMin ? 'aJok' : 'aJno') }))}</div><div class="jx">${esc(T('aJ1x', { m: mnS, a: t(n - nBelow), n: t(n), need: t(Math.ceil(n * 0.75 - 1e-9)) }))}</div><div>${esc(T('aJ2', { p: p1(pUp) }))}</div><div class="jx">${esc(T('aJ2x', { u: upS, b: t(nUp), n: t(n) }) + ' ' + (!okMin ? T('aJ2n') : vi >= 2 ? T('aJ2y', { lv: T('aV' + vi), rng: T('aRng' + vi) }) : T('aJ2z')))}</div><div class="jv">${esc(T('aJres', { v: T('aV' + vi) }))}</div><div class="jx">${esc(T('aRs' + Math.min(vi, 2), { lv: T('aV' + vi) }))}</div></div></div>` });
     }
     const cnt = [0, 0, 0, 0, 0]; P.forEach(v => cnt[lvOf(v)]++);
     const rng = i => `${r2(AN_LV[i] / 100 * mx)} - ${i === 0 ? r2(mx) : r2(AN_LV[i - 1] / 100 * mx - 0.01)}`;
@@ -1519,9 +1540,9 @@ function render(){
   }
   if (R.key === 'analysis'){
     const tc = [];
-    if ((data.teacher || '').trim()) tc.push(`<div class="box"><span class="lb">${esc(FL(R, R.info.find(f => f.id === 'teacher')))}</span><b>${esc(t(data.teacher))}</b></div>`);
+    if ((data.teacher || '').trim()) tc.push(`<div class="box"><span class="lb">${esc(FL(R, R.info.find(f => f.id === 'teacher')))}</span><b${t(data.teacher).length > 14 ? ' class="sm"' : ''}>${esc(t(data.teacher))}</b></div>`);
     const gcl = [data.grade ? T('opt_' + data.grade) : (data.cls || ''), (data.section || '').trim()].filter(Boolean).join(' / ');
-    if (gcl) tc.push(`<div class="box"><span class="lb">${esc(T('aClass'))}</span><b>${esc(t(gcl))}</b></div>`);
+    if (gcl) tc.push(`<div class="box"><span class="lb">${esc(T('aClass'))}</span><b${t(gcl).length > 14 ? ' class="sm"' : ''}>${esc(t(gcl))}</b></div>`);
     if (topVerdict) tc.push(`<div class="box"><span class="lb">${esc(T('aVerdict'))}</span><b${topVerdict.length > 14 ? ' class="sm"' : ''}>${esc(topVerdict)}</b></div>`);
     if (tc.length) blocks.unshift({ kind: 'info', html: `<div class="info stats" style="grid-template-columns:repeat(${tc.length},1fr)">${tc.join('')}</div>` });
   }
@@ -1817,7 +1838,7 @@ $('#savedSel').onchange = e => {
 };
 $('#btnSave').onclick = () => {
   const list = getSaved();
-  $('#dlgName').value = savedIdx >= 0 ? list[savedIdx].name : (data.title || RN(R));
+  $('#dlgName').value = savedIdx >= 0 ? list[savedIdx].name : curTitle();
   $('#dlgUpdRow').hidden = savedIdx < 0;
   $('#dlgUpd').checked = true;
   $('#dlg').showModal();
@@ -1857,7 +1878,7 @@ function setAct(a){
 function touch(force){
   if (!R || (!dirty && !force)) return;
   const a = getAct().filter(x => x.id !== curId);
-  a.push({ id: curId, key: R.key, name: data.title || RN(R), ts: Date.now(), data: { ...data } });
+  a.push({ id: curId, key: R.key, name: curTitle(), ts: Date.now(), data: { ...data } });
   setAct(a);
   buildRecent();
 }
@@ -1950,7 +1971,7 @@ $('#btnClear').onclick = () => {
 $('#btnPrint').onclick = () => {
   const old = document.title;
   touch(true);
-  document.title = data.title || RN(R);   // يصبح اسم ملف PDF
+  document.title = curTitle();   // يصبح اسم ملف PDF
   window.print();
   setTimeout(() => document.title = old, 500);
 };

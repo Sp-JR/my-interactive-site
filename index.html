@@ -136,6 +136,7 @@ a{color:inherit}
 .sgrid .grow input.gsc{text-align:center;font-weight:700}
 .sgrid .grow:nth-child(even){background:#f8f8f9}
 .sgrid .gab{border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:800;min-height:30px;color:#444}
+.sgrid .grow input:disabled,.sgrid .gab:disabled{background:#f1f1f3;cursor:not-allowed;opacity:.55}
 .sgrid .gab[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
 .sgrid .grow.err input.gsc{border-color:#c0152b;background:#fdecee;outline-color:#c0152b}
 .sgrid .grow.warn input{border-color:#d98a00;background:#fff8e6}
@@ -888,8 +889,8 @@ const I18N = {
     lr0:'90% فأكثر', lr1:'80% – أقل من 90%', lr2:'65% – أقل من 80%', lr3:'50% – أقل من 65%', lr4:'أقل من 50%',
     aNote:'النجاح: 50% فأكثر من الدرجة العظمى. الإحصاءات والنسب محسوبة من الطلاب الحاضرين.',
     anRead:'أُدخل {n} طالب: {p} حاضر و{a} غائب', anBadRows:'درجة غير صحيحة أو أكبر من العظمى في الصفوف: {r}', anIncomp:'اسم بلا درجة في الصفوف: {r}', anDup:'أسماء مكررة: {r}', anMax100:'لم تحدد الدرجة العظمى، يُفترض 100', anNone:'أدخل الدرجات في الجدول لتظهر نتيجة التحليل في المعاينة',
-    gName:'اسم الطالب (اختياري)', gScore:'الدرجة', gAbs:'غائب', gAdd:'إضافة 5 صفوف', gClear:'مسح الكل', gClearC:'مسح كل أسماء الطلاب ودرجاتهم؟', aStud:'طالب {n}',
-    gHelp:'اكتب الدرجة، أو «غ» للغائب. Enter ينقلك للطالب التالي. يمكنك لصق عمودين (الاسم ثم الدرجة) من Excel.',
+    gName:'اسم الطالب', gScore:'الدرجة', gAbs:'غائب', gAdd:'إضافة 5 صفوف', gClear:'مسح الكل', gClearC:'مسح كل أسماء الطلاب ودرجاتهم؟', aStud:'طالب {n}',
+    gHelp:'اكتب اسم الطالب أولا ثم درجته (الدرجة لا تُفعَّل قبل إدخال الاسم)، أو «غ» للغائب. Enter ينقلك للحقل التالي. يمكنك لصق عمودين (الاسم ثم الدرجة) من Excel.',
     opt_diag:'تشخيصي', opt_post:'بعدي', opt_mid:'فترة', opt_final:'نهائي',
     rInd:'المؤشّر', r0:'متحقق', r1:'متحقق جزئيا', r2:'غير متحقق', addRow:'إضافة صف', delRow:'حذف الصف', rateHint:'التقدير خيار واحد لكل مؤشر', rateNum:'م'
   },
@@ -935,8 +936,8 @@ const I18N = {
     lr0:'90% and above', lr1:'80% to under 90%', lr2:'65% to under 80%', lr3:'50% to under 65%', lr4:'Under 50%',
     aNote:'Pass: 50% or more of the maximum score. Statistics and percentages are based on present students.',
     anRead:'{n} students entered: {p} present and {a} absent', anBadRows:'Invalid score, or above the maximum, in rows: {r}', anIncomp:'Name without a score in rows: {r}', anDup:'Duplicate names: {r}', anMax100:'Maximum score not set, 100 is assumed', anNone:'Enter the scores in the table to see the analysis in the preview',
-    gName:'Student name (optional)', gScore:'Score', gAbs:'Absent', gAdd:'Add 5 rows', gClear:'Clear all', gClearC:'Clear all student names and scores?', aStud:'Student {n}',
-    gHelp:'Type the score, or "A" for absent. Enter moves to the next student. You can paste two columns (name, then score) from Excel.',
+    gName:'Student name', gScore:'Score', gAbs:'Absent', gAdd:'Add 5 rows', gClear:'Clear all', gClearC:'Clear all student names and scores?', aStud:'Student {n}',
+    gHelp:'Enter the student name first, then the score (the score field unlocks once a name is entered), or "A" for absent. Enter moves to the next field. You can paste two columns (name, then score) from Excel.',
     opt_diag:'Diagnostic', opt_post:'Post-test', opt_mid:'Mid-term', opt_final:'Final',
     rInd:'Indicator', r0:'Achieved', r1:'Partially achieved', r2:'Not achieved', addRow:'Add row', delRow:'Delete row', rateHint:'One rating per indicator', rateNum:'#'
   }
@@ -1226,7 +1227,7 @@ function buildForm(){
   }).join('') + `</div>`;
   R.sections.forEach(s => {
     if (s.type === 'grid'){
-      h += `<div class="lblrow"><label>${esc(SL(R, s))}</label></div><div class="hint">${esc(T('gHelp'))}</div><div class="sgrid" data-grid="${s.id}"><div class="ghd"><span>${esc(T('aNum'))}</span><span>${esc(T('gName'))}</span><span>${esc(T('gScore'))}</span><span>${esc(T('gAbs'))}</span></div><div class="gbody"></div></div><div class="gtools"><button type="button" class="btn sec sm" data-gadd="${s.id}">${esc(T('gAdd'))}</button><button type="button" class="btn dng sm" data-gclr="${s.id}">${esc(T('gClear'))}</button></div><div class="hint" id="anHint" aria-live="polite"></div>`;
+      h += `<div class="lblrow"><label>${esc(SL(R, s))}</label></div><div class="hint">${esc(T('gHelp'))}</div><div class="sgrid" data-grid="${s.id}"><div class="ghd"><span>${esc(T('aNum'))}</span><span>${esc(T('gName'))}</span><span>${esc(T('gScore'))}</span><span>${esc(T('gAbs'))}</span></div><div class="gbody"></div></div><div class="gtools"><button type="button" class="btn dng sm" data-gclr="${s.id}">${esc(T('gClear'))}</button></div><div class="hint" id="anHint" aria-live="polite"></div>`;
       return;
     }
     if (s.type === 'rate'){
@@ -1259,7 +1260,6 @@ function buildForm(){
     });
   });
   $$('[data-radd]').forEach(b => b.addEventListener('click', () => addRateRow(b.dataset.radd)));
-  $$('[data-gadd]').forEach(b => b.addEventListener('click', () => { gridN[b.dataset.gadd] = Math.max(gridN[b.dataset.gadd] || 30, gridRows(b.dataset.gadd).length) + 5; drawGrid(b.dataset.gadd); }));
   $$('[data-gclr]').forEach(b => b.addEventListener('click', () => { if (!confirm(T('gClearC'))) return; data[b.dataset.gclr] = '[]'; delete data.names; delete data.grades; drawGrid(b.dataset.gclr); render(); markDirty(); }));
   $$('[data-sz]').forEach(b => b.addEventListener('click', () => {
     const ta = $('[data-f="' + b.dataset.for + '"]'); if (!ta) return;
@@ -1296,21 +1296,21 @@ function addRateRow(id){
 const normDigits = x => String(x || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g, '.').trim();
 const ABS_RE = /^(غ|غائب|غياب|absent|abs|ab|a)$/i;
 function gridRows(id){
-  if (data[id] != null && data[id] !== ''){ try { const a = JSON.parse(data[id]); if (Array.isArray(a)) return a; } catch(e){} }
+  if (data[id] != null && data[id] !== ''){ try { const a = JSON.parse(data[id]); if (Array.isArray(a)) return a.slice(0, 30); } catch(e){} }
   if (id === 'stu' && (data.grades || data.names)){          // تقارير محفوظة بالصيغة القديمة (نصوص)
     const g = normDigits(data.grades).split(/[\s,;،]+/).filter(Boolean), n = String(data.names || '').split(/\n/).map(x => x.trim()).filter(Boolean);
-    return g.map((x, i) => ({ n: n.length === g.length ? n[i] : '', s: x }));
+    return g.slice(0, 30).map((x, i) => ({ n: n.length === g.length ? n[i] : '', s: x }));
   }
   return [];
 }
 const gridN = {};
 function gridRowHTML(i, r){
-  const ab = ABS_RE.test(normDigits(r.s || ''));
-  return `<div class="grow" data-i="${i}"><span class="gn">${i + 1}</span><input type="text" class="gname" value="${esc(r.n || '')}" placeholder="${esc(T('gName'))}" aria-label="${esc(T('gName'))} ${i + 1}" autocomplete="off"><input type="text" class="gsc" inputmode="decimal" value="${esc(r.s || '')}" placeholder="0" aria-label="${esc(T('gScore'))} ${i + 1}" autocomplete="off"><button type="button" class="gab" aria-pressed="${ab}" title="${esc(T('gAbs'))}" aria-label="${esc(T('gAbs'))} ${i + 1}">غ</button></div>`;
+  const ab = ABS_RE.test(normDigits(r.s || '')), off = !(r.n || '').trim() && !(r.s || '').trim() ? ' disabled' : '';
+  return `<div class="grow" data-i="${i}"><span class="gn">${i + 1}</span><input type="text" class="gname" value="${esc(r.n || '')}" placeholder="${esc(T('gName'))}" aria-label="${esc(T('gName'))} ${i + 1}" autocomplete="off"><input type="text" class="gsc" inputmode="decimal" value="${esc(r.s || '')}" placeholder="0"${off} aria-label="${esc(T('gScore'))} ${i + 1}" autocomplete="off"><button type="button" class="gab"${off} aria-pressed="${ab}" title="${esc(T('gAbs'))}" aria-label="${esc(T('gAbs'))} ${i + 1}">غ</button></div>`;
 }
 function drawGrid(id){
   const box = $('[data-grid="' + id + '"]'); if (!box) return;
-  const rows = gridRows(id), n = Math.max(30, rows.length, gridN[id] || 0); gridN[id] = n;
+  const rows = gridRows(id), n = 30; gridN[id] = n;
   const body = box.querySelector('.gbody');
   body.innerHTML = Array.from({ length: n }, (_, i) => gridRowHTML(i, rows[i] || {})).join('');
   if (!box.dataset.bound){
@@ -1319,15 +1319,17 @@ function drawGrid(id){
     const save = () => {
       const rs = read(); while (rs.length && !rs[rs.length - 1].n.trim() && !rs[rs.length - 1].s.trim()) rs.pop();
       data[id] = JSON.stringify(rs); delete data.names; delete data.grades;
-      const last = box.querySelector('.grow:last-child');
-      if (last && (last.querySelector('.gname').value.trim() || last.querySelector('.gsc').value.trim())){
-        gridN[id]++; box.querySelector('.gbody').insertAdjacentHTML('beforeend', gridRowHTML(gridN[id] - 1, {}));
-      }
       scheduleRender(); markDirty();
     };
     const focusAt = (i, cls) => { const el = box.querySelector('.grow[data-i="' + i + '"] .' + cls); if (el){ el.focus(); el.select && el.select(); } };
     box.addEventListener('input', e => {
       const sc = e.target.closest('.gsc'); if (sc){ sc.closest('.grow').querySelector('.gab').setAttribute('aria-pressed', ABS_RE.test(normDigits(sc.value))); }
+      const nm = e.target.closest('.gname');
+      if (nm){                                           // الدرجة لا تُفعّل إلا بعد إدخال الاسم
+        const row = nm.closest('.grow'), scEl = row.querySelector('.gsc'), ab = row.querySelector('.gab'), has = !!nm.value.trim();
+        if (!has){ scEl.value = ''; ab.setAttribute('aria-pressed', 'false'); }
+        scEl.disabled = !has; ab.disabled = !has;
+      }
       if (e.target.matches('.gname,.gsc')) save();
     });
     box.addEventListener('click', e => {
@@ -1338,7 +1340,7 @@ function drawGrid(id){
     box.addEventListener('keydown', e => {
       const inp = e.target.closest('.gname,.gsc'); if (!inp) return;
       const i = +inp.closest('.grow').dataset.i, cls = inp.classList.contains('gsc') ? 'gsc' : 'gname';
-      if (e.key === 'Enter'){ e.preventDefault(); if (cls === 'gname') focusAt(i, 'gsc'); else { if (!box.querySelector('.grow[data-i="' + (i + 1) + '"]')) gridN[id]++, box.querySelector('.gbody').insertAdjacentHTML('beforeend', gridRowHTML(i + 1, {})); focusAt(i + 1, 'gsc'); } }
+      if (e.key === 'Enter'){ e.preventDefault(); if (cls === 'gname'){ if (inp.value.trim()) focusAt(i, 'gsc'); } else focusAt(i + 1, 'gname'); }
       else if (e.key === 'ArrowDown'){ e.preventDefault(); focusAt(i + 1, cls); }
       else if (e.key === 'ArrowUp'){ e.preventDefault(); focusAt(i - 1, cls); }
     });
@@ -1350,13 +1352,14 @@ function drawGrid(id){
       const lines = txt.replace(/\r/g, '').replace(/\n$/, '').split('\n').map(l => l.split('\t'));
       const rs = read(), start = +inp.closest('.grow').dataset.i, onSc = inp.classList.contains('gsc');
       lines.forEach((c, k) => {
-        const i = start + k; while (rs.length <= i) rs.push({ n: '', s: '' });
+        const i = start + k; if (i >= 30) return; while (rs.length <= i) rs.push({ n: '', s: '' });
         if (c.length >= 2){ rs[i].n = c[0].trim(); rs[i].s = c[1].trim(); }
         else if (onSc) rs[i].s = c[0].trim(); else rs[i].n = c[0].trim();
+        if (!rs[i].n.trim()) rs[i].s = '';                     // لا درجة بدون اسم
       });
       while (rs.length && !rs[rs.length - 1].n.trim() && !rs[rs.length - 1].s.trim()) rs.pop();
       data[id] = JSON.stringify(rs); delete data.names; delete data.grades;
-      gridN[id] = Math.max(gridN[id], rs.length + 1); drawGrid(id); render(); markDirty();
+      drawGrid(id); render(); markDirty();
     });
   }
 }
